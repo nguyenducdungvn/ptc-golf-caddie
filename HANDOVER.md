@@ -198,7 +198,9 @@ Cloudflare Worker (backend/worker.js): giữ khóa Claude, mã truy cập từng
 **Hạ tầng Cloudflare (tài khoản nddzungx@gmail.com)**
 - Đã tạo DNS `CNAME caddie.gieomamsuckhoe.com → nguyenducdungvn.github.io` (DNS only) ngày 03/12/2026.
 - Tên miền phateco.vn KHÔNG nằm trong tài khoản này (golf.phateco.vn quản lý ở nơi khác).
-- Worker `ptc-golf-ai` và `smart-caddie-ai`: chưa tạo – trang Workers của dashboard bị “Request timed out” khi mở qua trình duyệt tích hợp.
+- Worker `smart-caddie-ai`: đã tạo, đã chạy mã mới (trả `{"error":"not_found"}` ở /). KV `caddie-kv` (id dc260a05…) đã tạo lại và nối biến `CADDIE_KV` (03/12/2026). Lần anh Dũng tạo KV trước đó không thành công (danh sách KV rỗng).
+- **Sự cố 03/12:** khóa Claude bị dán nhầm vào ô *tên* biến (hiện chữ rõ trong dashboard) → phải thu hồi khóa trên Claude Console, xoá biến sai, tạo biến `ANTHROPIC_API_KEY` với khóa mới (dán vào ô *Value*). Còn thiếu `ADMIN_CODE`.
+- Worker `ptc-golf-ai`: chưa tạo. Nên tạo KV riêng `ptc-kv`.
 
 ## 9. Kinh nghiệm (tổng kết đến bản 7)
 - **Cấu trúc mã:** `src/` nhiều tệp (shell.html, courses.js, samples.js, app.js, features.js, v4.js, v5.js, v6.js) → `python3 build.py <phiên bản>` ghép + đóng gói PWA ra gốc repo. Mở rộng bằng cách khai báo lại hàm (khai báo sau thắng) hoặc bọc `var _f=f; f=function(){…}`. Sự kiện qua thuộc tính `data-a/data-c/data-f/data-i` – **không viết onclick nội dòng có chuỗi** (lỗi nháy kép bản 5).
