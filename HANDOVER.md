@@ -178,6 +178,7 @@ Cloudflare Worker (backend/worker.js): giữ khóa Claude, mã truy cập từng
 ```
 
 ## 7. Lộ trình đề xuất
+- **Ngay tiếp theo (bản 7):** phát mã cho 3 sếp còn lại; thử đọc ảnh bảng điểm thật + nhập trận cũ trên điện thoại; xem /stats sau vài ngày; kiểm tra Smart Caddie với mã khách thật; tra dữ liệu sân Đà Nẵng/Hội An.
 - Tiếp theo: anh Dũng cài Worker → thử đọc ảnh thật và tư vấn lỗ trên điện thoại 1–2 sếp.
 - Nộp scorecard/sơ đồ các sân hay chơi vào `San golf/` → cập nhật số liệu và hình lỗ thật.
 - Sau đó: Google Sheet + đăng nhập; thời tiết.
@@ -200,7 +201,7 @@ Cloudflare Worker (backend/worker.js): giữ khóa Claude, mã truy cập từng
 - Tên miền phateco.vn KHÔNG nằm trong tài khoản này (golf.phateco.vn quản lý ở nơi khác).
 - Worker `smart-caddie-ai`: đã tạo, đã chạy mã mới (trả `{"error":"not_found"}` ở /). KV `caddie-kv` (id dc260a05…) đã tạo lại và nối biến `CADDIE_KV` (03/12/2026). Lần anh Dũng tạo KV trước đó không thành công (danh sách KV rỗng).
 - **Sự cố 03/12:** khóa Claude bị dán nhầm vào ô *tên* biến (hiện chữ rõ trong dashboard) → phải thu hồi khóa trên Claude Console, xoá biến sai, tạo biến `ANTHROPIC_API_KEY` với khóa mới (dán vào ô *Value*). Còn thiếu `ADMIN_CODE`.
-- Worker `ptc-golf-ai`: đã tạo, mã mới chạy đúng (kiểm: / → not_found, mã giả → bad_code). KV riêng `ptc-kv` (id 8ba8ec…) đã nối `CADDIE_KV`. Biến ANTHROPIC_API_KEY / ACCESS_CODES / ADMIN_CODE: anh Dũng tự nhập giá trị.
+- Worker `ptc-golf-ai`: đã tạo, mã mới chạy đúng (kiểm: / → not_found, mã giả → bad_code). KV riêng `ptc-kv` (id 8ba8ec…) đã nối `CADDIE_KV`. Biến ANTHROPIC_API_KEY / ACCESS_CODES / ADMIN_CODE đã nhập; **03/12/2026 anh Dũng kết nối thử 1 sếp thành công** (Kiểm tra kết nối ✅).
 - Kinh nghiệm: trình soạn mã Cloudflare (VS Code web) treo khi gõ tự động đoạn dài và tự chèn ngoặc → để anh Dũng tự dán mã từ link raw GitHub.
 
 ## 9. Kinh nghiệm (tổng kết đến bản 7)
