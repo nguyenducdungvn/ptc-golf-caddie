@@ -754,8 +754,8 @@ function b64(dataUrl){return dataUrl.split(",")[1]}
 function aiAsk(prompt,opt){opt=opt||{};
   if(CAP.ai){return opt.json?CAP.ai.json(prompt,{images:(opt.images||[]).map(dataBlob),modelTier:opt.tier||"default"}).then(function(r){return{json:r}}):CAP.ai(prompt,{images:(opt.images||[]).map(dataBlob),modelTier:opt.tier||"default"}).then(function(r){return{text:r.text}})}
   var a=S.ai||{};if(!a.url||!a.code)return Promise.reject({code:"not_set"});
-  return fetch(a.url.replace(/\/$/,"")+"/ask",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({code:a.code,prompt:prompt,images:(opt.images||[]).map(b64),json:!!opt.json})})
-   .then(function(r){if(!r.ok)throw{code:"http_"+r.status};return r.json()}).then(function(d){if(opt.json){var t=d.text||"",m=t.match(/\{[\s\S]*\}/);return{json:JSON.parse(m?m[0]:t)}}return{text:d.text||""}})}
+  return fetch(a.url.replace(/\/$/,"")+"/ask",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({code:a.code,dev:devId(),prompt:prompt,images:(opt.images||[]).map(b64),json:!!opt.json})})
+   .then(function(r){if(!r.ok)return r.json().then(function(d){throw{code:(d&&d.error)||"http_"+r.status}},function(){throw{code:"http_"+r.status}});return r.json()}).then(function(d){if(opt.json){var t=d.text||"",m=t.match(/\{[\s\S]*\}/);return{json:JSON.parse(m?m[0]:t)}}return{text:d.text||""}})}
 A.aiTest=function(x,b){b.textContent="Đang kiểm tra…";aiAsk("Trả lời đúng một từ: OK").then(function(r){b.textContent="✅ Kết nối tốt";toast("PHATECO Caddie AI đã sẵn sàng")},function(e){b.textContent="❌ Chưa kết nối được ("+(e&&e.code||"lỗi")+")"})};
 var _oc=onChange;onChange=function(k,el){if(k=="ai.url"||k=="ai.code"){S.ai=S.ai||{};S.ai[k.slice(3)]=el.value.trim();save();toast("Đã lưu");return}if(k.indexOf("bagb|")==0||k.indexOf("bagm|")==0){var p=k.split("|"),c=bag()[p[1]];c[p[0]=="bagb"?"brand":"model"]=el.value;save();return}if(k=="bagAll"){var bb=bag();Object.keys(bb).forEach(function(n){if(bb[n].on&&!bb[n].brand)bb[n].brand=el.value});render();return}return _oc(k,el)};
 
@@ -1108,6 +1108,11 @@ function refreshDB(){var out=[];
 /* Lịch sử: đánh dấu trận nhập từ phiếu cũ */
 var _vHist7=vHist;vHist=function(){var h=_vHist7();return h.replace('<h2>Các trận</h2>','<h2>Các trận</h2><button class="btn g" data-a="goOld">📚 Nhập bảng điểm trận cũ</button>')};
 A.goOld=function(){UI.tab="play";UI.sub.play="scan";UI.scan=newScan(1);UI.oldQ=[];UI.oldDone=0;render()};
+
+/* ---------- Mã máy (ẩn danh) gửi kèm mỗi yêu cầu AI: máy chủ đếm mỗi mã truy cập đang dùng trên mấy máy ---------- */
+function devId(){var k="caddie-dev-id",v=null;try{v=localStorage.getItem(k);if(!v){v="d"+Math.random().toString(36).slice(2,10)+Date.now().toString(36).slice(-4);localStorage.setItem(k,v)}}catch(e){v="d-nostore"}return v}
+var AI_ERR={bad_code:"Mã truy cập không đúng hoặc đã bị thu hồi",too_many_devices:"Mã này đã dùng trên quá nhiều máy – liên hệ người quản trị",daily_limit:"Đã hết lượt dùng AI hôm nay – mai dùng tiếp",upstream_401:"Máy chủ AI chưa cài đúng khóa",upstream_429:"Máy chủ AI đang quá tải, thử lại sau"};
+var _aiAskE=aiAsk;aiAsk=function(p,o){return _aiAskE(p,o).catch(function(e){if(e&&e.code&&AI_ERR[e.code])toast(AI_ERR[e.code]);throw e})};
 
 </script><script>if('serviceWorker' in navigator&&/^https?:/.test(location.protocol)){addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}</script>
 <script>(function(){try{var st=navigator.standalone===true||matchMedia('(display-mode: standalone)').matches;if(st||!/^https?:/.test(location.protocol))return;var h;try{h=localStorage.getItem('pwa-hide-ptc-golf')}catch(e){}if(h)return;
