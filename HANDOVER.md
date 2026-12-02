@@ -1,4 +1,4 @@
-# PHATECO Golf Caddie – Tài liệu bàn giao (bản 7, 03/12/2026)
+# PHATECO Golf Caddie – Tài liệu bàn giao (bản 8, 03/12/2026)
 
 ## 1. Bối cảnh
 - Chủ dự án: anh Nguyễn Đức Dũng (PHATECO, phateco.com). Anh Dũng không chơi golf; anh ghi nhận và hỗ trợ các sếp chơi golf.
@@ -155,6 +155,37 @@
 - **Kết nối AI gọn (6.2.1 / Smart 1.1.1):** bỏ hết hướng dẫn lấy API trong app (cả thẻ “Hướng dẫn cài AI” của v6). Chỉ còn dòng “Liên hệ Dũng – SĐT 0983 041 223 để nhận mã kết nối” + ô **Mã kết nối**. Địa chỉ máy chủ điền sẵn: `https://ptc-golf-ai.nddzungx.workers.dev` / `https://smart-caddie-ai.nddzungx.workers.dev` (giấu trong “Nâng cao”) → **Worker phải đặt đúng hai tên này**.
 - Một mã truy cập dùng được trên nhiều máy (mặc định tối đa 2 khi có KV). Khóa Claude API là một khóa duy nhất trên máy chủ, không ai cầm.
 
+## 3g. Cập nhật bản 8 (03/12/2026) – PHATECO 6.3.0 + Smart Personal Caddie 1.2.0
+**Vấn đề anh Dũng báo:** chụp thử 1 ảnh nhưng AI không nhận diện được; ảnh đại diện không cho chọn phần khuôn mặt; cần chạy được khi mạng yếu.
+
+**Nguyên nhân tìm được (không xem được log Cloudflare, không có mã thật để thử – từ môi trường của em không gọi được *.workers.dev):**
+- Ảnh gửi đi 1.800 px JPEG 0,8 → thường 0,5–1,3 MB base64; không có tiến trình, không hẹn giờ, không gửi lại → mạng yếu thì treo hoặc lỗi chung "lỗi".
+- Ảnh không giải mã được (HEIC, ảnh hỏng) → hàm `shrink` không có `onerror`, không báo gì.
+- Phân tích JSON từ AI giòn (có ``` hoặc dấu phẩy thừa là hỏng); lỗi chỉ hiện mã khó hiểu.
+- Worker `max_tokens` 1500 và không trả lý do lỗi của Claude → không biết vì sao hỏng.
+- (Lỗi khác tìm thêm) Nút **Hỏi PHATECO Caddie** trong trận chỉ hiện ở trang artifact (`CAP.ai`), không hiện khi kết nối bằng mã; **sửa một ô điểm là cả trang vẽ lại, nhảy về đầu trang, mất bàn phím**.
+
+**Đã làm – tệp mới `src/v8.js` (thêm vào SRC của cả hai build.py, dấu `/*V8*/` trong shell.html; `__VER__` thay bằng số phiên bản):**
+- Đọc ảnh: `createImageBitmap(imageOrientation:"from-image")` → dự phòng `Image`; lỗi giải mã báo "ảnh HEIC/ảnh hỏng – chụp lại bằng 📷". `shrink` cũ được thay (có báo lỗi, nén theo mạng).
+- Nén thích ứng `IMG_LV`: bình thường 1.568 px/≤450 KB; mạng yếu (navigator.connection 2g/3g/saveData/downlink<1,5) 1.280 px/≤240 KB; gửi lại 1.024 px/≤140 KB. 1.568 px là cạnh tối ưu của Claude (lớn hơn cũng bị thu nhỏ).
+- **Khung cắt ảnh dùng chung** `openCrop(file|src, "face"|"doc", ok, huỷ)`: *face* – vòng tròn, kéo ảnh, thanh phóng to + 2 ngón, xoay → ảnh đại diện 320 px ≤70 KB; *doc* – kéo 4 góc/kéo cả khung, xoay, "Cả ảnh" → ảnh bảng điểm. Ảnh đại diện: form có xem trước tròn, ✂️ Chỉnh lại, Xoá ảnh.
+- **Gửi AI** bằng XHR: thanh tiến trình tải lên → "đang đọc phiếu", hẹn giờ theo dung lượng (70 s + ~8 KB/s, tối đa 240 s); lỗi mạng/quá giờ/5xx → **tự gửi lại ảnh nhỏ hơn 1 lần**; JSON hỏng → hỏi lại 1 lần; **mất mạng → giữ ảnh, tự gửi khi có sự kiện `online`** (và thử lại mỗi 45 s, tối đa 6 lần); nút "🔁 Gửi lại". Thông báo lỗi tiếng Việt `AI_MSG` + chi tiết `detail` từ máy chủ.
+- `aiAsk` viết lại một lớp duy nhất (thay chuỗi bọc v4/v7); `A.aiRead` viết lại: chụp xong + cắt xong **tự gửi đọc**; prompt mới (bỏ cột OUT/IN/TOTAL, Δ = birdie, tự cộng kiểm tổng → `total_ok`, đọc luôn HDC); lọc số ngoài 1–15; đọc xong cuộn tới bảng kết quả.
+- Ô điểm (ghi bảng điểm + sửa trận trong lịch sử) cập nhật **tại chỗ**, không vẽ lại trang; gõ 1 chữ số (2–9) hoặc 2 chữ số tự sang ô kế. `render()` giữ vị trí cuộn khi vẫn ở cùng màn hình.
+- Bắt đầu trận: chỉ hiện 8 người hay chơi cùng nhất (+ người đã chọn) và nút "Xem tất cả (N)"; ô tìm tên vẫn tìm toàn bộ.
+- Hướng dẫn sử dụng trong app (Mục khác → **Hướng dẫn & học**, 12 mục) + thẻ "Mới dùng ứng dụng?" ở Tổng quan (`S.guideSeen`). Thông báo (toast) dài hiện lâu hơn.
+- Sửa `app.js`: nút Hỏi PHATECO Caddie dùng `aiReady()`; `v4.js`: lỗi tư vấn lỗ hiện lý do.
+- **Worker** (`backend/worker.js` cả hai repo): `max_tokens` 4000 khi có ảnh, lời dặn hệ thống, trả `stop` và `detail` lỗi Claude, chặn ảnh >~5 MB (`image_too_large`), nhận PNG, biến tuỳ chọn **`MODEL_VISION`**, log KB ảnh + token + stop. App mới vẫn chạy với Worker cũ. Hướng dẫn cập nhật ở cuối `backend/README.md`.
+- **Tài liệu:** `HUONG-DAN-SU-DUNG.pdf` ở gốc mỗi repo (10 trang, có ảnh màn hình) → link https://golf.phateco.vn/HUONG-DAN-SU-DUNG.pdf và https://caddie.gieomamsuckhoe.com/HUONG-DAN-SU-DUNG.pdf; bản sao trong thư mục máy `Huong dan su dung/`. Công cụ dựng lại + kiểm thử: `tools/guide/` (cap.py chụp màn hình, make_guide.py tạo PDF, test_v8.py kiểm thử, make_test_images.py).
+- **Kiểm thử** (Playwright, máy chủ AI giả lập, 390 px): 21/21 đạt ở cả hai bản – cắt + lưu + xoá ảnh đại diện; HEIC hỏng báo lỗi; không mã AI; có mã → tự đọc, ảnh 96 KB; điền điểm + HDC; báo tổng lệch; sửa ô không nhảy trang + tự sang ô kế; lỗi mạng → gửi lại 56 KB; mất mạng → chờ → có mạng tự gửi; lưu trận; nhập trận cũ hàng chờ; kiểm tra kết nối; túi gậy. Không lỗi JS.
+- Đã push: ptc-golf-caddie `2f4667e` (6.3.0), smart-caddie `42e79a5` (1.2.0).
+
+**Tồn tại / anh Dũng cần làm**
+1. **Dán lại mã Worker mới** cho `ptc-golf-ai` và `smart-caddie-ai` (backend/README.md, mục "Cập nhật mã máy chủ ngày 03/12/2026"). Không bắt buộc nhưng nên làm để thấy lý do lỗi nếu còn.
+2. **Thử lại trên điện thoại thật** với ảnh bảng điểm thật: nếu vẫn lỗi, chụp màn hình dòng báo lỗi (nay có mã + lý do) và xem Worker → Logs.
+3. Chưa thử được trên iPhone/Android thật: kéo 4 góc, 2 ngón phóng to, `createImageBitmap` trên Safari cũ (đã có dự phòng).
+4. Nếu chữ viết tay vẫn đọc kém: đặt `MODEL_VISION = claude-opus-5-5` (đắt hơn) và theo dõi chi phí.
+
 ## 4. Lỗi tìm thấy ở demo cũ (golf-demo.html)
 - Caddy chỉ thêm/xoá, không sửa được → đã làm form sửa.
 - Biến toàn cục nạp chồng nhiều lần (vFr khai báo hai lần, hàm bọc nhiều lớp) → khó bảo trì; viết lại.
@@ -178,6 +209,7 @@ Cloudflare Worker (backend/worker.js): giữ khóa Claude, mã truy cập từng
 ```
 
 ## 7. Lộ trình đề xuất
+- **Ngay tiếp theo (bản 8):** anh Dũng dán Worker mới → thử chụp bảng điểm thật trên điện thoại (cả mạng 4G yếu) → gửi PDF hướng dẫn + lời giới thiệu cho 4 sếp, phát mã kết nối.
 - **Ngay tiếp theo (bản 7):** phát mã cho 3 sếp còn lại; thử đọc ảnh bảng điểm thật + nhập trận cũ trên điện thoại; xem /stats sau vài ngày; kiểm tra Smart Caddie với mã khách thật; tra dữ liệu sân Đà Nẵng/Hội An.
 - Tiếp theo: anh Dũng cài Worker → thử đọc ảnh thật và tư vấn lỗ trên điện thoại 1–2 sếp.
 - Nộp scorecard/sơ đồ các sân hay chơi vào `San golf/` → cập nhật số liệu và hình lỗ thật.
@@ -204,7 +236,7 @@ Cloudflare Worker (backend/worker.js): giữ khóa Claude, mã truy cập từng
 - Worker `ptc-golf-ai`: đã tạo, mã mới chạy đúng (kiểm: / → not_found, mã giả → bad_code). KV riêng `ptc-kv` (id 8ba8ec…) đã nối `CADDIE_KV`. Biến ANTHROPIC_API_KEY / ACCESS_CODES / ADMIN_CODE đã nhập; **03/12/2026 anh Dũng kết nối thử 1 sếp thành công** (Kiểm tra kết nối ✅).
 - Kinh nghiệm: trình soạn mã Cloudflare (VS Code web) treo khi gõ tự động đoạn dài và tự chèn ngoặc → để anh Dũng tự dán mã từ link raw GitHub.
 
-## 9. Kinh nghiệm (tổng kết đến bản 7)
+## 9. Kinh nghiệm (tổng kết đến bản 8)
 - **Cấu trúc mã:** `src/` nhiều tệp (shell.html, courses.js, samples.js, app.js, features.js, v4.js, v5.js, v6.js) → `python3 build.py <phiên bản>` ghép + đóng gói PWA ra gốc repo. Mở rộng bằng cách khai báo lại hàm (khai báo sau thắng) hoặc bọc `var _f=f; f=function(){…}`. Sự kiện qua thuộc tính `data-a/data-c/data-f/data-i` – **không viết onclick nội dòng có chuỗi** (lỗi nháy kép bản 5).
 - **Kiểm thử trước khi đẩy:** jsdom (t.js, t2.js, t4.js trong thư mục làm việc; tiến trình jsdom có thể treo vì timer – đặt timeout), Playwright chụp 390 px, `test_pwa.js` phải ok=true (cần `executablePath` chromium). Xoá ảnh pwa_test_*.png trước khi commit.
 - **Xuất bản:** GitHub Pages phục vụ gốc repo (CNAME golf.phateco.vn, .nojekyll); proxy chặn API Pages → anh tự bật Pages. Artifact claude.ai slug `55bd9a6d-3e40-4347-8752-0b4f0735ea40`, capability `downloads`, `sample{images:true}`.
@@ -215,7 +247,9 @@ Cloudflare Worker (backend/worker.js): giữ khóa Claude, mã truy cập từng
 - **Hai repo:** sửa tính năng ở ptc-golf-caddie/src, rồi `sh tools/sync_from_ptc.sh ../ptc-golf-caddie <phiên bản>` trong smart-caddie. Tệp vN.js mới phải thêm vào SRC của cả hai build.py.
 - **Cuộc trò chuyện dài sẽ bị nén ngữ cảnh** → mỗi lần làm xong cập nhật bàn giao này và nhắc anh chuyển khung chat mới.
 
+- **Bản 8:** `render()` vẽ lại cả trang – với ô nhập liệu phải cập nhật tại chỗ (xem `onChange` trong v8.js). Chuỗi bọc hàm nhiều lớp (aiAsk v4→v7) khó sửa: khi cần đổi tầng trong cùng thì viết lại một lớp duy nhất ở tệp mới. Môi trường của em và máy anh (device_bash) đều **không gọi được \*.workers.dev** → không tự thử Worker thật được; thử bằng máy chủ giả lập trong Playwright (`page.route("**/ask")`). Trong `<label>` có input file ẩn, bấm chữ sẽ mở chọn tệp – đặt `disabled`. Tạo PDF hướng dẫn: HTML → Chromium `page.pdf` (tiếng Việt chuẩn), ảnh màn hình chụp ẩn toast (`#toast{display:none}`).
+
 ## 10. Lời nhắc để dán vào khung chat mới
 ```
-Tiếp tục dự án PHATECO Golf Caddie. Đọc tài liệu bàn giao bản 7 (Project: claude/PHATECO-Golf-Caddie-handover.md; hoặc HANDOVER.md trong repo nguyenducdungvn/ptc-golf-caddie; hoặc thư mục máy D:\Cong-viec\03_Ung-dung\PHATECO Golf Caddie). Mã nguồn ở src/ trong repo, dựng bằng python3 build.py <phiên bản>, app chạy ở golf.phateco.vn (hiện 6.2.1); bản cho khách ngoài ở repo nguyenducdungvn/smart-caddie (caddie.gieomamsuckhoe.com, 1.1.1). Tóm tắt hiện trạng vài dòng, nhắc các câu hỏi mục 8, rồi hỏi tôi làm việc nào tiếp. Xưng tôi là "anh Dũng", gọi người dùng app là "sếp". Không đọc tệp Thong tin github.txt.
+Tiếp tục dự án PHATECO Golf Caddie. Đọc tài liệu bàn giao bản 8 (Project: claude/PHATECO-Golf-Caddie-handover.md; hoặc HANDOVER.md trong repo nguyenducdungvn/ptc-golf-caddie; hoặc thư mục máy D:\Cong-viec\03_Ung-dung\PHATECO Golf Caddie). Mã nguồn ở src/ trong repo, dựng bằng python3 build.py <phiên bản>, app chạy ở golf.phateco.vn (hiện 6.3.0); bản cho khách ngoài ở repo nguyenducdungvn/smart-caddie (caddie.gieomamsuckhoe.com, 1.2.0). Tóm tắt hiện trạng vài dòng, nhắc các câu hỏi mục 8, rồi hỏi tôi làm việc nào tiếp. Xưng tôi là "anh Dũng", gọi người dùng app là "sếp". Không đọc tệp Thong tin github.txt.
 ```
