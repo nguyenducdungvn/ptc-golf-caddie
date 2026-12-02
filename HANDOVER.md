@@ -1,4 +1,4 @@
-# PHATECO Golf Caddie – Tài liệu bàn giao (bản 6, 03/12/2026)
+# PHATECO Golf Caddie – Tài liệu bàn giao (bản 7, 03/12/2026)
 
 ## 1. Bối cảnh
 - Chủ dự án: anh Nguyễn Đức Dũng (PHATECO, phateco.com). Anh Dũng không chơi golf; anh ghi nhận và hỗ trợ các sếp chơi golf.
@@ -130,6 +130,23 @@
 - Các tên chưa rõ khác (Tuấn/Tuân, Luận, Phước, Dương, Giang, Chất…) giữ nguyên như phiếu.
 - Sân "Đồng Sông" (nếu có) chưa xác định – không tạo thư mục.
 
+## 3f. Cập nhật bản 7 (03/12/2026) – PHATECO 6.1.0 + Smart Personal Caddie 1.0.0
+**Đã làm – PHATECO (src/v7.js, đã push, golf.phateco.vn 6.1.0)**
+- **Năm sinh mặc định khi nhận tên** ở thẻ “Sếp có trong các bảng điểm mẫu không?”: Ngư 1969, Tùng 1975, T. Anh 1976, Hưởng 1977 (`BIRTH_BY_NAME`, so khớp không dấu, bỏ dấu chấm/khoảng trắng). Ô năm sinh hiện ngay trong màn xác nhận, sửa được; sau này sửa ở Cài đặt người dùng.
+- **Nhập bảng điểm trận cũ** (Trận → Ghi bảng điểm → tab “📚 Nhập trận cũ”, hoặc nút ở Lịch sử): chọn nhiều ảnh một lần → hàng chờ “Phiếu x/y”; mỗi phiếu AI đọc (nếu có kết nối) hoặc nhập tay → bảng xác nhận → “Xác nhận & lưu” → tự sang phiếu sau; “Bỏ qua phiếu này”. Bắt buộc ngày chơi (không cho ngày tương lai). Ô **HDC từng người** trên phiếu (AI cũng đọc HDC).
+- **Trận trùng** (cùng ngày + sân): hỏi “Cập nhật trận đã có” (thay điểm người trùng tên, thêm người mới) hoặc “Lưu thành trận riêng”.
+- **Cập nhật dữ liệu sau khi lưu** (`refreshDB`): thêm bạn chơi mới, HDC bạn chơi = HDC trên phiếu mới nhất, HDC của sếp cập nhật nếu phiếu có HDC sếp mới nhất theo ngày, sắp lại lịch sử theo ngày, lưu localStorage. Biểu đồ/đối đầu tính lại tự động.
+- Kiểm thử Playwright (claim Tùng → 1975; ánh xạ 4 tên; nhập 2 phiếu; trùng → gộp; lưu lại sau tải) không lỗi JS.
+
+**Đã làm – Smart Personal Caddie (repo nguyenducdungvn/smart-caddie, nhánh main)**
+- Tên “Smart Personal Caddie” (sửa “Personnal” → “Personal”; tên ngắn “Smart Caddie”). Logo mới `brand/logo.svg/png`: ghim định vị + bóng golf có đường dữ liệu + tia sáng AI.
+- Dùng chung `src/` với PHATECO + lớp `brand/smart.js`; `build.py` đổi tên, xưng hô sếp → bạn, bỏ bảng điểm thật/tên người PHATECO, dữ liệu mẫu ngẫu nhiên, màu xanh khi chưa có năm sinh, phần Kết nối AI chỉ ghi “liên hệ Dũng – 0983 041 223”. `CNAME` = caddie.gieomamsuckhoe.com. Worker riêng `backend/worker.js` (mặc định cho phép caddie.gieomamsuckhoe.com). Đồng bộ mã mới: `tools/sync_from_ptc.sh`.
+
+**Tồn tại / anh Dũng cần làm**
+- GitHub Pages cho smart-caddie: Settings → Pages → Deploy from branch `main` / root → Custom domain `caddie.gieomamsuckhoe.com` → Enforce HTTPS (API Pages bị proxy chặn).
+- Cloudflare (nddzungx@gmail.com): DNS `CNAME caddie → nguyenducdungvn.github.io` (DNS only); Worker `ptc-golf-ai` và `smart-caddie-ai`; tự nhập Secret `ANTHROPIC_API_KEY`, `ACCESS_CODES`.
+- Lời mời ủng hộ còn bật trong Smart Caddie – cần quyết định giữ hay bỏ với khách ngoài.
+
 ## 4. Lỗi tìm thấy ở demo cũ (golf-demo.html)
 - Caddy chỉ thêm/xoá, không sửa được → đã làm form sửa.
 - Biến toàn cục nạp chồng nhiều lần (vFr khai báo hai lần, hàm bọc nhiều lớp) → khó bảo trì; viết lại.
@@ -159,13 +176,15 @@ Cloudflare Worker (backend/worker.js): giữ khóa Claude, mã truy cập từng
 
 ## 8. Câu hỏi còn cần anh Dũng chốt
 1. Đã hỏi ý lãnh đạo về mục mời ủng hộ chưa? Tên chủ tài khoản BIDV hiển thị đúng "Nguyễn Đức Dũng"?
-2. Danh sách sếp dùng và năm sinh từng người (để xưng hô/mệnh đúng)?
+2. (Đã chốt năm sinh Ngư/Tùng/T. Anh/Hưởng ở bản 7.) Còn sếp nào khác dùng app không?
 3. Ai giữ tài khoản Claude API, ngân sách/tháng?
 4. @phateco.com có dùng Google Workspace không?
 5. Logo: duyệt mẫu hiện tại hay chỉnh?
 6. Các sân miền Nam sếp thực sự hay chơi là sân nào (để ưu tiên lấy scorecard)?
 
-## 9. Kinh nghiệm (tổng kết đến bản 6)
+7. Smart Caddie: giữ lời mời ủng hộ hay thu phí? Ai được cấp mã AI, hạn mức?
+
+## 9. Kinh nghiệm (tổng kết đến bản 7)
 - **Cấu trúc mã:** `src/` nhiều tệp (shell.html, courses.js, samples.js, app.js, features.js, v4.js, v5.js, v6.js) → `python3 build.py <phiên bản>` ghép + đóng gói PWA ra gốc repo. Mở rộng bằng cách khai báo lại hàm (khai báo sau thắng) hoặc bọc `var _f=f; f=function(){…}`. Sự kiện qua thuộc tính `data-a/data-c/data-f/data-i` – **không viết onclick nội dòng có chuỗi** (lỗi nháy kép bản 5).
 - **Kiểm thử trước khi đẩy:** jsdom (t.js, t2.js, t4.js trong thư mục làm việc; tiến trình jsdom có thể treo vì timer – đặt timeout), Playwright chụp 390 px, `test_pwa.js` phải ok=true (cần `executablePath` chromium). Xoá ảnh pwa_test_*.png trước khi commit.
 - **Xuất bản:** GitHub Pages phục vụ gốc repo (CNAME golf.phateco.vn, .nojekyll); proxy chặn API Pages → anh tự bật Pages. Artifact claude.ai slug `55bd9a6d-3e40-4347-8752-0b4f0735ea40`, capability `downloads`, `sample{images:true}`.
@@ -173,9 +192,10 @@ Cloudflare Worker (backend/worker.js): giữ khóa Claude, mã truy cập từng
 - **Ảnh viết tay:** không dùng OCR; thu nhỏ 1.800 px trên máy anh → device_stage_files → đọc bằng mắt, cộng đối chiếu tổng. Δ = birdie.
 - **Máy anh Dũng:** thư mục `D:\Cong-viec\03_Ung-dung\PHATECO Golf Caddie` (`$HOME/mnt/PHATECO Golf Caddie` trong device_bash). **Không đọc `Thong tin github.txt`.** Xoá tệp cần xin quyền mỗi phiên.
 - **Xưng hô:** gọi người dùng là "sếp"; anh Dũng sinh 1977; các sếp 1969/1975/1976/1977; "caddie" (không "caddy").
+- **Hai repo:** sửa tính năng ở ptc-golf-caddie/src, rồi `sh tools/sync_from_ptc.sh ../ptc-golf-caddie <phiên bản>` trong smart-caddie. Tệp vN.js mới phải thêm vào SRC của cả hai build.py.
 - **Cuộc trò chuyện dài sẽ bị nén ngữ cảnh** → mỗi lần làm xong cập nhật bàn giao này và nhắc anh chuyển khung chat mới.
 
 ## 10. Lời nhắc để dán vào khung chat mới
 ```
-Tiếp tục dự án PHATECO Golf Caddie. Đọc tài liệu bàn giao bản 6 (Project: claude/PHATECO-Golf-Caddie-handover.md; hoặc HANDOVER.md trong repo nguyenducdungvn/ptc-golf-caddie; hoặc thư mục máy D:\Cong-viec\03_Ung-dung\PHATECO Golf Caddie). Mã nguồn ở src/ trong repo, dựng bằng python3 build.py <phiên bản>, app chạy ở golf.phateco.vn (hiện 6.0.1). Tóm tắt hiện trạng vài dòng, nhắc các câu hỏi mục 8, rồi hỏi tôi làm việc nào tiếp. Xưng tôi là "anh Dũng", gọi người dùng app là "sếp". Không đọc tệp Thong tin github.txt.
+Tiếp tục dự án PHATECO Golf Caddie. Đọc tài liệu bàn giao bản 7 (Project: claude/PHATECO-Golf-Caddie-handover.md; hoặc HANDOVER.md trong repo nguyenducdungvn/ptc-golf-caddie; hoặc thư mục máy D:\Cong-viec\03_Ung-dung\PHATECO Golf Caddie). Mã nguồn ở src/ trong repo, dựng bằng python3 build.py <phiên bản>, app chạy ở golf.phateco.vn (hiện 6.1.0); bản cho khách ngoài ở repo nguyenducdungvn/smart-caddie (caddie.gieomamsuckhoe.com, 1.0.0). Tóm tắt hiện trạng vài dòng, nhắc các câu hỏi mục 8, rồi hỏi tôi làm việc nào tiếp. Xưng tôi là "anh Dũng", gọi người dùng app là "sếp". Không đọc tệp Thong tin github.txt.
 ```
