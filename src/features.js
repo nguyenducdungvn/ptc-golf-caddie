@@ -59,12 +59,12 @@ function crc16(s){var c=0xFFFF,b=new TextEncoder().encode(s);for(var i=0;i<b.len
 function vietqr(amount,note){var p=tlv("00","01")+tlv("01",amount?"12":"11")+tlv("38",tlv("00","A000000727")+tlv("01",tlv("00",PAYEE.bin)+tlv("01",PAYEE.acc))+tlv("02","QRIBFTTA"))+tlv("53","704")+(amount?tlv("54",amount):"")+tlv("58","VN")+(note?tlv("62",tlv("08",note)):"")+"6304";return p+crc16(p)}
 function qrSVG(text){if(typeof qrcode!="function")return'<p class="mu small">(Không tạo được mã QR – sếp chuyển theo số tài khoản bên dưới)</p>';var q=qrcode(0,"M");q.addData(text);q.make();var n=q.getModuleCount(),c=6,s=(n+8)*c,h='<svg viewBox="0 0 '+s+' '+s+'" class="qr"><rect width="'+s+'" height="'+s+'" fill="#fff"/>';for(var r=0;r<n;r++)for(var k=0;k<n;k++)if(q.isDark(r,k))h+='<rect x="'+(k+4)*c+'" y="'+(r+4)*c+'" width="'+c+'" height="'+c+'"/>';return h+'</svg>'}
 var RATE1=[["1","😕","Chưa như ý"],["2","🙂","Tạm ổn"],["3","😊","Vui"],["4","🤩","Tuyệt vời"]],RATE2=[["1","😕","Cần cải thiện"],["2","🙂","Tạm được"],["3","😊","Hài lòng"],["4","🤩","Rất hài lòng"]];
-function rateSheet(rid){var r=S.rounds.filter(function(x){return x.id==rid})[0];UI.rate={rid:rid,a:null,b:null};var cd=r&&r.cd?caddyName(r.cd):"";
+function rateSheet(rid){var r=S.rounds.filter(function(x){return x.id==rid})[0];UI.rate={rid:rid,a:null,b:null};var cd=r&&r.cd?caddieName(r.cd):"";
   var h='<div class="sheet"><h2>⛳ Trận đã được lưu!</h2><p>Hôm nay sếp chơi <b>'+(r?tot(r,myScore(r)):"")+'</b> gậy. Em xin hỏi sếp hai câu thôi ạ:</p>'+
    '<p><b>1. Sếp thấy trận đấu hôm nay thế nào?</b></p><div class="rate" data-q="a">'+RATE1.map(function(x){return'<button data-a="rate" data-x="a|'+x[0]+'"><span>'+x[1]+'</span>'+x[2]+'</button>'}).join("")+'</div>'+
    '<p><b>2. PHATECO Caddie (em) phục vụ sếp có chu đáo không ạ?</b></p><div class="rate" data-q="b">'+RATE2.map(function(x){return'<button data-a="rate" data-x="b|'+x[0]+'"><span>'+x[1]+'</span>'+x[2]+'</button>'}).join("")+'</div>'+
    '<label>Góp ý cho em (không bắt buộc)<textarea id="fbTxt" rows="2" placeholder="VD: tư vấn lỗ 7 chưa đúng, nên thêm…"></textarea></label>'+
-   (cd?'<p class="tip">🧢 Sếp nhớ gửi lời cảm ơn caddy <b>'+esc(cd)+'</b> nhé – ở sân golf, bồi dưỡng caddy sau trận là thông lệ quen thuộc.</p>':'')+
+   (cd?'<p class="tip">🧢 Sếp nhớ gửi lời cảm ơn caddie <b>'+esc(cd)+'</b> nhé – ở sân golf, bồi dưỡng caddie sau trận là thông lệ quen thuộc.</p>':'')+
    '<div class="row2"><button class="btn g" data-a="rateSkip">Để sau</button><button class="btn" data-a="rateSend">Gửi đánh giá</button></div></div>';
   var m=$("#modal");m.innerHTML=h;m.className="on"}
 A.rate=function(x,b){var p=x.split("|");UI.rate[p[0]]=+p[1];[].forEach.call(b.parentNode.children,function(e){e.classList.toggle("on",e==b)})};

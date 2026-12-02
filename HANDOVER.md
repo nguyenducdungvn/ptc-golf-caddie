@@ -1,4 +1,4 @@
-# PHATECO Golf Caddie – Tài liệu bàn giao (bản 4, 02/12/2026)
+# PHATECO Golf Caddie – Tài liệu bàn giao (bản 5, 03/12/2026)
 
 ## 1. Bối cảnh
 - Chủ dự án: anh Nguyễn Đức Dũng (PHATECO, phateco.com). Anh Dũng không chơi golf; anh ghi nhận và hỗ trợ các sếp chơi golf.
@@ -88,6 +88,29 @@
 - Proxy phiên làm việc chặn API GitHub Pages (403) → bật Pages phải làm tay.
 - Playwright Node trong máy ảo cần `executablePath:/opt/pw-browsers/chromium-1243/chrome-linux64/chrome`; test_pwa.js ghi ảnh ra thư mục cha của thư mục kiểm thử – xoá trước khi commit.
 - Ghi đè hàm cũ bằng gán lại (`vCourse=function…`) hoạt động vì `render()` tra tên hàm lúc gọi.
+
+## 3d. Cập nhật bản 5 (03/12/2026)
+**Đã làm**
+- **Xoá kết quả OCR cũ** (`Bang diem cu/Bang-diem-cu-OCR.md`, `Tools/ocr_cache.json`). **Đọc lại 20 ảnh đã crop bằng mắt**, phóng to chỗ khó, cộng từng 9 lỗ đối chiếu tổng ghi trên phiếu → `Bang diem cu/Bang-diem-cu.md` (18 trận; 031026a và 300826a là ảnh trùng phiếu). Quy ước: phiếu ghi số gậy trên par; **Δ = birdie (−1)** (suy từ tổng 6 phiếu); ô khoanh tròn tuỳ phiếu (ghi chú từng trận).
+- **Dữ liệu sân từ phiếu in:** Đồi Rồng đủ 3 sân A/B/C → tổ hợp `DGLAB`, `DGLBC`, `DGLCA` (mã cũ `DGL` tự quy về `DGLAB`); Vân Trì: chỉ số khó + rating/slope theo phiếu (White 69.1/138); Đồ Sơn: chỉ số khó + White 69.5/130; Vũ Yên: sửa chỉ số khó 9 lỗ sau cả 2 sân; **thêm Silk Path Đông Triều** (`SPDT`, Faldo, White 71.6/142).
+- **Dữ liệu mẫu = 18 trận thật** (`src/samples.js`). Trước khi nhận, ứng dụng xem từ góc của người xuất hiện nhiều nhất (Tùng). Thẻ “Sếp có trong các bảng điểm mẫu không?” ở Tổng quan → chọn tên → xác nhận → các trận có tên đó thành dữ liệu thật của sếp, người khác vào nhóm “Bạn chơi”, trận không có sếp bị xoá; HDC hồ sơ = HDC gần nhất trên phiếu. Có nút “Tôi không có trong danh sách”.
+- **Trận chưa đủ 18 lỗ:** điểm chỉ tính lỗ đã chơi; biểu đồ phong độ chỉ dùng trận đủ 18 lỗ; thống kê theo sân/thời gian quy về 18 lỗ; đối đầu so trên các lỗ cả hai cùng chơi.
+- **HDC ước tính** (WHS giản lược: score differential với CR/Slope tee Trắng, giới hạn net double bogey, bảng số trận 3–20) hiện trên Tổng quan – chỉ tham khảo.
+- **Lời mời ủng hộ:** nguyên nhân “trận mới không hiện” là giới hạn 1 lần/14 ngày. Nay mặc định **mỗi trận** khi sếp chọn “Rất hài lòng”; cài đặt cho chọn Mỗi trận / 14 ngày / Không hiện.
+- **Chọn người chơi cùng** (màn Bắt đầu trận và form Trận sắp tới): mỗi tên hiện luôn “x trận · thắng – thua – hoà”.
+- **So sánh bạn chơi:** tab nhóm có nút **+** (thêm người ngay trong tab, hoặc chuyển người có sẵn vào nhóm) và **×** (xoá nhóm, trừ Bạn thân/Khách hàng thân); nút “+ Nhóm”; **biểu đồ đường 12 tháng gần nhất** (gậy trên par quy về 18 lỗ, sếp + tối đa 5 bạn); bảng trận/thắng/thua/hoà/chênh.
+- **Chính tả:** thống nhất dùng **“caddie”** (R&A và USGA dùng “caddie” trong Luật Golf) – sửa toàn bộ giao diện và mã.
+- Cải tiến khi tự dùng thử: nút “Điền par cho người chưa nhập ở lỗ này”; lịch sử ghi rõ số lỗ, bạn cùng chơi, nhãn “cần kiểm tra”, ảnh nguồn; người chơi chính trong trận mới mang tên sếp thay vì “Tôi”; thẻ dữ liệu mẫu gọn hơn.
+- **Xuất bản:** anh Dũng đã bật GitHub Pages từ **gốc repo** (golf.phateco.vn đang chạy nhưng hiển thị README). Đã đổi `build.py` để xuất PWA ra **gốc repo** (index.html, sw.js, manifest, icons/, CNAME, .nojekyll) và bỏ thư mục `docs/`. Phiên bản 5.0.0.
+
+**Tồn tại**
+- 11 câu hỏi về tên/ngày trong `Bang diem cu/Bang-diem-cu.md` (Ngư, Tuấn/Tuân, Luận, Phước, Dương, Giang, Chất, người thứ 2 phiếu “golt 1”, ngày 2 phiếu không ghi, 031026 vs 031026b, T.Anh vs Văn Anh).
+- 2 phiếu “Bang diem golt” độ phân giải thấp – vài tổng lệch 1–2 gậy.
+- Rating/slope Vũ Yên in trên các phiếu không thống nhất (67.2/123 và 69.1/127 đổi chỗ giữa 2 sân).
+
+**Kinh nghiệm**
+- Đọc chữ viết tay: không dùng OCR; thu nhỏ ảnh còn 1.800 px trên máy anh Dũng → device_stage_files (lần này chạy tốt) → đọc từng ảnh, phóng to vùng khó, luôn cộng đối chiếu tổng.
+- Bản PWA phục vụ ở gốc repo; nếu đổi nguồn Pages sang /docs phải sửa lại build.py.
 
 ## 4. Lỗi tìm thấy ở demo cũ (golf-demo.html)
 - Caddy chỉ thêm/xoá, không sửa được → đã làm form sửa.

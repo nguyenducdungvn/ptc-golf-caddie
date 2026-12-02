@@ -30,14 +30,14 @@ Caddy riêng trên điện thoại của sếp: ghi điểm từng lỗ, tư v�
 
 ## 🌐 Gắn tên miền golf.phateco.vn (anh Dũng/quản trị tên miền làm một lần)
 1. Trong trang quản lý DNS của **phateco.vn**, thêm bản ghi: `CNAME` · tên `golf` · giá trị `nguyenducdungvn.github.io`.
-2. GitHub repo → **Settings → Pages**: Source = *Deploy from a branch*, Branch = `main`, thư mục `/docs` → Save. Ô *Custom domain* = `golf.phateco.vn` → chờ DNS (vài phút–vài giờ) → tick **Enforce HTTPS**.
+2. GitHub repo → **Settings → Pages**: Deploy from a branch, `main`, thư mục `/ (root)`; Custom domain `golf.phateco.vn`; tick **Enforce HTTPS**. (Đã bật.)
 
 ## 🛠 Cập nhật ứng dụng
 Sửa mã trong `src/` → `python3 build.py <phiên-bản-mới>` → commit & push. Điện thoại nhận bản mới khi mở app có mạng (đóng hẳn rồi mở lại).
 
 ## Cấu trúc
 - `src/` mã nguồn (shell.html, courses.js – dữ liệu sân có nguồn, app.js, features.js, v4.js, vendor/qrcode-generator MIT)
-- `docs/` bản PWA đã đóng gói (GitHub Pages phục vụ thư mục này)
+- `index.html`, `sw.js`, `manifest.webmanifest`, `icons/` ở gốc: bản PWA đã đóng gói (GitHub Pages phục vụ gốc repo) – tạo bằng `build.py`, không sửa tay
 - `backend/` máy chủ AI (Cloudflare Worker)
 - `logo/` biểu tượng theo 5 màu · `tools/make_pwa.py` công cụ đóng gói
 

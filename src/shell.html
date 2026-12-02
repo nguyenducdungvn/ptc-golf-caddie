@@ -69,16 +69,24 @@ body.focus #nav,body.focus #whoBtn{display:none}body.focus{padding-bottom:20px}b
 a.chip{text-decoration:none}table.cmp td:first-child{max-width:130px}
 .club{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px 8px;align-items:center;padding:9px 0;border-bottom:1px solid var(--bd)}.club select,.club input:not([type=checkbox]){margin:0;font-size:15px;padding:8px}.club.off{opacity:.55}
 .cx{border:0;background:rgba(255,255,255,.25);color:inherit;border-radius:50%;width:22px;height:22px;line-height:20px;padding:0;margin-left:4px;font-size:15px}
+.claim{border:2px solid var(--b2)}.chip small{opacity:.75;font-size:11.5px}
+.cs{display:block;font-size:11px;opacity:.75;font-weight:400}
+.gtabs{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}.gtab{display:inline-flex;align-items:center;border:1px solid var(--bd);border-radius:99px;background:var(--card);overflow:hidden}.gtab button{border:0;background:none;color:var(--tx);font:inherit;font-size:14px;padding:8px 12px;min-height:38px}.gtab.on{background:var(--b2);border-color:var(--b2)}.gtab.on button{color:#fff}.gtab .gx{padding:8px 11px;font-size:18px;font-weight:700;border-left:1px solid rgba(255,255,255,.35)}.gtab.new{color:var(--b2);font:inherit;font-size:14px;padding:8px 12px;border-style:dashed}
+.addbox{background:var(--soft);border-radius:12px;padding:10px;margin-bottom:10px}.addbox input{background:var(--card)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px}.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+table.cmp a{color:var(--b2);font-weight:600;text-decoration:none}
 #toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%) translateY(20px);background:#14213D;color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;opacity:0;transition:.25s;pointer-events:none;z-index:30;max-width:90%}#toast.show{opacity:1;transform:translateX(-50%)}
 </style></head><body>
-<header><div id="logo"></div><h1>PHATECO Golf Caddie<small>Caddy riêng của sếp</small></h1><button id="focusBtn" class="fb">🎯 Tập trung</button><button id="whoBtn"><span id="who"></span><span id="whoName"></span></button></header>
+<header><div id="logo"></div><h1>PHATECO Golf Caddie<small>Caddie riêng của sếp</small></h1><button id="focusBtn" class="fb">🎯 Tập trung</button><button id="whoBtn"><span id="who"></span><span id="whoName"></span></button></header>
 <main id="main"></main>
 <nav id="nav"><button data-t="home"><span>🏠</span>Tổng quan</button><button data-t="play"><span>⛳</span>Trận</button><button data-t="hist"><span>📊</span>Lịch sử</button><button data-t="course"><span>🗺️</span>Sân</button><button data-t="more"><span>☰</span>Mục khác</button></nav>
 <div id="modal"></div><div id="toast"></div>
 <script>
 /*COURSES*/
+/*SAMPLES*/
 /*QR*/
 /*APP*/
 /*FEAT*/
 /*V4*/
+/*V5*/
 </script></body></html>
