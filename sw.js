@@ -1,5 +1,5 @@
 /* PHATECO Golf Caddie – service worker (tạo bởi make_pwa.py): lưu app vào máy để chạy offline */
-const CACHE = 'ptc-golf-v6.2.1-d1f18871';
+const CACHE = 'ptc-golf-v6.3.0-229a5cc4';
 const FILES = ["./", "./icons/apple-touch-icon.png", "./icons/favicon-32.png", "./icons/icon-192.png", "./icons/icon-512-maskable.png", "./icons/icon-512.png", "./index.html", "./manifest.webmanifest"];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
