@@ -174,15 +174,23 @@ Cloudflare Worker (backend/worker.js): giữ khóa Claude, mã truy cập từng
 - Nộp scorecard/sơ đồ các sân hay chơi vào `San golf/` → cập nhật số liệu và hình lỗ thật.
 - Sau đó: Google Sheet + đăng nhập; thời tiết.
 
-## 8. Câu hỏi còn cần anh Dũng chốt
-1. Đã hỏi ý lãnh đạo về mục mời ủng hộ chưa? Tên chủ tài khoản BIDV hiển thị đúng "Nguyễn Đức Dũng"?
-2. (Đã chốt năm sinh Ngư/Tùng/T. Anh/Hưởng ở bản 7.) Còn sếp nào khác dùng app không?
-3. Ai giữ tài khoản Claude API, ngân sách/tháng?
-4. @phateco.com có dùng Google Workspace không?
-5. Logo: duyệt mẫu hiện tại hay chỉnh?
-6. Các sân miền Nam sếp thực sự hay chơi là sân nào (để ưu tiên lấy scorecard)?
+## 8. Quyết định đã chốt (03/12/2026) và câu hỏi còn lại
+**Đã chốt**
+- Mời ủng hộ: Smart Caddie (khách ngoài) giữ giống PHATECO. Bản PHATECO: anh Dũng **chưa hỏi ý lãnh đạo** – giữ nguyên vì sếp tự tắt được (Cài đặt → “Không hiện”).
+- Người dùng PHATECO: 4 sếp (Ngư 1969, Tùng 1975, T. Anh 1976, Hưởng 1977); có thêm sẽ báo.
+- Claude API: anh Dũng giữ, ngân sách dự kiến ≤ 50 USD/tháng → đặt Limits trên Claude Console ở mức này.
+- PHATECO dùng Google Workspace @phateco.com → giai đoạn đăng nhập/Google Sheet dùng Workspace.
+- Logo PHATECO hiện tại: duyệt.
+- Sân ưu tiên lấy scorecard: **Hồ Tràm** (The Bluffs, có thể cả Hồ Tràm Strip), **Vũng Tàu** (Paradise), các sân **Đà Nẵng và Hội An** (chưa có trong COURSES – cần tra).
 
-7. Smart Caddie: giữ lời mời ủng hộ hay thu phí? Ai được cấp mã AI, hạn mức?
+**Còn hỏi**
+1. Tên chủ tài khoản BIDV hiển thị đúng “Nguyễn Đức Dũng”?
+2. Đà Nẵng/Hội An cụ thể là sân nào (BRG Đà Nẵng, Montgomerie Links, Ba Na Hills, Hoiana Shores…)?
+
+**Hạ tầng Cloudflare (tài khoản nddzungx@gmail.com)**
+- Đã tạo DNS `CNAME caddie.gieomamsuckhoe.com → nguyenducdungvn.github.io` (DNS only) ngày 03/12/2026.
+- Tên miền phateco.vn KHÔNG nằm trong tài khoản này (golf.phateco.vn quản lý ở nơi khác).
+- Worker `ptc-golf-ai` và `smart-caddie-ai`: chưa tạo – trang Workers của dashboard bị “Request timed out” khi mở qua trình duyệt tích hợp.
 
 ## 9. Kinh nghiệm (tổng kết đến bản 7)
 - **Cấu trúc mã:** `src/` nhiều tệp (shell.html, courses.js, samples.js, app.js, features.js, v4.js, v5.js, v6.js) → `python3 build.py <phiên bản>` ghép + đóng gói PWA ra gốc repo. Mở rộng bằng cách khai báo lại hàm (khai báo sau thắng) hoặc bọc `var _f=f; f=function(){…}`. Sự kiện qua thuộc tính `data-a/data-c/data-f/data-i` – **không viết onclick nội dòng có chuỗi** (lỗi nháy kép bản 5).
