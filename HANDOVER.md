@@ -200,7 +200,8 @@ Cloudflare Worker (backend/worker.js): giữ khóa Claude, mã truy cập từng
 - Tên miền phateco.vn KHÔNG nằm trong tài khoản này (golf.phateco.vn quản lý ở nơi khác).
 - Worker `smart-caddie-ai`: đã tạo, đã chạy mã mới (trả `{"error":"not_found"}` ở /). KV `caddie-kv` (id dc260a05…) đã tạo lại và nối biến `CADDIE_KV` (03/12/2026). Lần anh Dũng tạo KV trước đó không thành công (danh sách KV rỗng).
 - **Sự cố 03/12:** khóa Claude bị dán nhầm vào ô *tên* biến (hiện chữ rõ trong dashboard) → phải thu hồi khóa trên Claude Console, xoá biến sai, tạo biến `ANTHROPIC_API_KEY` với khóa mới (dán vào ô *Value*). Còn thiếu `ADMIN_CODE`.
-- Worker `ptc-golf-ai`: chưa tạo. Nên tạo KV riêng `ptc-kv`.
+- Worker `ptc-golf-ai`: đã tạo, mã mới chạy đúng (kiểm: / → not_found, mã giả → bad_code). KV riêng `ptc-kv` (id 8ba8ec…) đã nối `CADDIE_KV`. Biến ANTHROPIC_API_KEY / ACCESS_CODES / ADMIN_CODE: anh Dũng tự nhập giá trị.
+- Kinh nghiệm: trình soạn mã Cloudflare (VS Code web) treo khi gõ tự động đoạn dài và tự chèn ngoặc → để anh Dũng tự dán mã từ link raw GitHub.
 
 ## 9. Kinh nghiệm (tổng kết đến bản 7)
 - **Cấu trúc mã:** `src/` nhiều tệp (shell.html, courses.js, samples.js, app.js, features.js, v4.js, v5.js, v6.js) → `python3 build.py <phiên bản>` ghép + đóng gói PWA ra gốc repo. Mở rộng bằng cách khai báo lại hàm (khai báo sau thắng) hoặc bọc `var _f=f; f=function(){…}`. Sự kiện qua thuộc tính `data-a/data-c/data-f/data-i` – **không viết onclick nội dòng có chuỗi** (lỗi nháy kép bản 5).
