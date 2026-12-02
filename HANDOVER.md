@@ -1,0 +1,137 @@
+# PHATECO Golf Caddie – Tài liệu bàn giao (bản 4, 02/12/2026)
+
+## 1. Bối cảnh
+- Chủ dự án: anh Nguyễn Đức Dũng (PHATECO, phateco.com). Anh Dũng không chơi golf; anh ghi nhận và hỗ trợ các sếp chơi golf.
+- Người dùng cuối: các sếp PHATECO, dùng trên điện thoại (Android và iPhone).
+- Ngôn ngữ: tiếng Việt.
+
+## 2. Mục tiêu (đã chốt thêm ở phiên này)
+1. Ứng dụng chạy trên cả Android và iPhone (dạng PWA – chỉ làm khi bản xem thử đã tốt, theo yêu cầu anh Dũng).
+2. **Lưu trữ:** mặc định lưu ngay trên máy của sếp (chạy khi mất mạng); có sao lưu/khôi phục để chuyển sang điện thoại mới; tuỳ chọn lưu lâu dài vào Google Sheet trong tài khoản Google của chính sếp.
+3. Đăng nhập @phateco.com và Claude API qua backend (giai đoạn sau). Khóa API chỉ ở backend.
+4. **Dữ liệu mẫu:** chỉ để một bộ mẫu tham khảo; khi người dùng nhập dữ liệu thật vào mục nào thì mẫu ở mục đó tự xoá.
+5. Trận hôm nay / trận sắp tới phải hiện thông tin sân dự kiến (par, yard từng lỗ) và hình minh hoạ lỗ; sân thiếu dữ liệu thì vẽ minh hoạ giả định.
+6. Mọi thông tin (caddy, bạn chơi, trận, hồ sơ) phải **sửa được**.
+
+## 3. Hiện trạng – bản xem thử v2 (đã làm phiên này)
+- Link xem thử (riêng tư, chỉ anh Dũng thấy cho đến khi chia sẻ): https://claude.ai/artifact/Bb5kcKdbgD6RWXX3t81vcF (slug `55bd9a6d-3e40-4347-8752-0b4f0735ea40`).
+- Tệp nguồn: `phateco-golf-caddie-preview.html` (một tệp HTML tự chứa). Logo: `logo-icon.svg`, `logo-icon.png` (512 px).
+- Viết lại từ đầu (không vá demo cũ). Cấu trúc:
+  - `COURSES` – 13 sân/tổ hợp thật của 7 cụm sân các sếp hay chơi (xem `Du-lieu-san-golf.md`).
+  - Trạng thái `S` lưu localStorage khóa `phateco-gc-v2`: `profiles`, `rounds` (điểm tuyệt đối từng lỗ, không còn chuỗi "s" kẹp), `upcoming`, `friends`, `groups`, `caddies`, `notes` (khóa `pid|sân` và `pid|sân|lỗ`), `bags`, `acc`, `customCourses`, `live`.
+  - Mọi bản ghi có `pid` (hồ sơ) và `demo` (cờ dữ liệu mẫu). Hàm `realize(col)` xoá mẫu khi thêm dữ liệu thật; tạo hồ sơ thật đầu tiên thì xoá hồ sơ mẫu cùng dữ liệu của nó; nút "Xoá hết mẫu".
+  - Sự kiện dùng `data-a` (click → đối tượng `A`), `data-c` (change), `data-f` (file), `data-i` (input). Form sửa chung: `form(title, fields, value, onSave, onDelete)`, xoá cần bấm 2 lần.
+- Màn hình (thanh dưới): Tổng quan · Trận (Hôm nay / Sắp tới / Ghi bảng điểm) · Lịch sử · Sân · Mục khác (Hồ sơ, Bạn chơi & khách, Caddy, Túi gậy, Học & hướng dẫn, Sao lưu).
+- Tính năng mới so với demo cũ:
+  - Nhiều hồ sơ người chơi (thay giả định "Tôi"); dữ liệu tách theo hồ sơ.
+  - Sửa/xoá: caddy (lỗi cũ đã sửa), bạn chơi (đổi tên tự cập nhật trong lịch sử), trận đã lưu (sửa từng ô điểm, ngày, giờ, caddy, ghi chú), trận sắp tới, hồ sơ, nhóm bạn.
+  - Thông tin sân thật: par, yard tee Trắng, chỉ số khó, bảng tee + rating/slope, nguồn có link; tee mặc định Trắng, đổi được trong hồ sơ (tee khác = quy đổi theo tỷ lệ tổng yard, có ghi "ước tính").
+  - Hình minh hoạ từng lỗ (SVG, sinh theo par/yard; nước/bunker là giả định, có dòng chữ "minh hoạ giả định").
+  - Tư vấn lỗ theo luật: par, yard, độ khó, túi gậy, lịch sử lỗ, phong độ 3 lỗ gần nhất, ghi chú của sếp.
+  - Trận sắp tới → kế hoạch: giờ ngủ/dậy/ăn/đến sân/khởi động tính từ giờ tee, lưu ý theo khung giờ, lỗ khó, bạn chơi, túi gậy/phụ kiện, dải 18 lỗ của sân; nút "Bắt đầu trận này".
+  - **Đọc ảnh bảng điểm bằng Claude** ngay trong trang xem thử (capability `sample` của artifact, có hỏi phép người xem); ô chưa chắc viền cam; nhập tay luôn sẵn. **Hỏi Claude về lỗ này** (tư vấn có ngữ cảnh: túi gậy, lịch sử, ghi chú). Chỉ chạy trong trang artifact của claude.ai – bản PWA sẽ thay bằng Claude API qua backend.
+  - Sao lưu: tải tệp JSON (capability `downloads`), sao chép mã/dán mã để khôi phục, khôi phục từ tệp.
+  - Thêm sân mới bằng cách nhập par/yard/SI từ scorecard.
+  - Biểu đồ: phong độ theo trận (có đường mục tiêu), theo sân, theo loại lỗ (par 3/4/5), theo khung giờ tee; đối đầu; lỗ hay mất điểm.
+- Đã kiểm thử: chạy tự động bằng jsdom (mọi tab, bắt đầu/kết thúc trận, sửa caddy, thêm caddy xoá mẫu, đổi sân 13 sân × lỗ 18, tạo hồ sơ xoá mẫu) không lỗi; chụp màn hình 390 px bằng Playwright.
+
+
+## 3b. Cập nhật bản 3 (02/12/2026, chiều)
+**Đã làm**
+- **Cài đặt người dùng** (Mục khác → Cài đặt người dùng): tên, năm sinh (dương lịch), "sinh trước Tết âm lịch?", HDC hiện tại, mục tiêu, tee, bật/tắt lời mời ủng hộ, ảnh.
+- **Màu ứng dụng + logo theo mệnh** (ngũ hành nạp âm, quan niệm dân gian – chỉ tham khảo). Hàm `menh(year,beforeTet)` dùng bảng 30 nạp âm; `THEME` 5 hành; `applyTheme()` đổi biến CSS `--b/--b2/--r` và vẽ lại logo. Mặc định tuổi 1969 (Kỷ Dậu – Đại Trạch Thổ – mệnh Thổ). Các sếp: 1969 Thổ · 1975 Ất Mão – Đại Khê Thủy (Thủy) · 1976 Bính Thìn – Sa Trung Thổ · 1977 Đinh Tỵ – Sa Trung Thổ. Tệp logo 5 màu: `Logo/logo-{tho,thuy,kim,moc,hoa}.svg/png`.
+- **Xưng hô "sếp"** thay "anh" trong toàn ứng dụng; các nút "Hỏi Claude" → **"Hỏi PHATECO Caddie"**.
+- **Trận sắp tới:** ô tìm tên người chơi cùng (lọc ngay trong danh sách).
+- **Bạn chơi:** tab theo nhóm + "Tất cả", biểu đồ điểm TB (sếp vs từng bạn), bảng trận chung / thắng / thua / hoà / chênh TB (gross, từ các trận đã lưu có cả hai người); xoá nhóm tự tạo.
+- **Chế độ tập trung** (nút 🎯 ở đầu trang): ẩn thanh điều hướng, biểu đồ, dữ liệu mẫu, tư vấn lỗ kế tiếp và nút hỏi AI; chỉ còn ghi điểm + tư vấn lỗ hiện tại. Tự bật khi bắt đầu trận, tự tắt sau giờ tee + 4 giờ 30 phút (`EST_MIN=270`) hoặc khi kết thúc trận; sếp tắt được bất cứ lúc nào.
+- **Đánh giá sau trận & mời ủng hộ:** bấm "Kết thúc & lưu" → 2 câu hỏi (trận đấu; PHATECO Caddie phục vụ) 4 mức + góp ý, kèm nhắc cảm ơn caddy thật. Chỉ khi chọn "Rất hài lòng" (mức cao nhất) mới hiện lời mời "mời Dũng một ly cà phê" – tối đa 1 lần/14 ngày, tắt được trong cài đặt. Mức 50.000 / 100.000 / 200.000 / tuỳ sếp → **mã VietQR động có sẵn số tiền** (tạo ngay trong máy theo chuẩn EMVCo, thư viện qrcode-generator 1.4.4 MIT nhúng sẵn), nút mở app ngân hàng (deeplink dl.vietqr.io: BIDV, VietinBank, MB, ACB, OCB), sao chép STK; nút "Cảm ơn em, để khi khác nhé". Ứng dụng KHÔNG xác minh được đã chuyển tiền – nút "đã nhận tấm lòng" chỉ để cảm ơn. Đánh giá lưu ở `S.feedback`, xem tại Sao lưu → Đánh giá & góp ý.
+- Tài khoản nhận: BIDV 3210256468 – Nguyễn Đức Dũng (giải mã từ ảnh `About/QR N.D.Dung BIDV.jpg` bằng OpenCV, chạy offline). Tên hiển thị "Nguyễn Đức Dũng" lấy theo tên tệp – cần anh Dũng xác nhận.
+- **OCR bảng điểm cũ chạy offline trên máy anh Dũng:** `Tools/ocr_bang_diem.py` (Tesseract 4.1.1 vie+eng + OpenCV; dữ liệu `vie.traineddata` tải từ GitHub tessdata_best về `~/tess` trong máy ảo Cowork), `Tools/nhan_dien_san.py` (đoán sân bằng cách so dãy yard in sẵn + từ khoá), kết quả: `Bang diem cu/Bang-diem-cu-OCR.md`, bộ nhớ đệm `Tools/ocr_cache.json`. Chạy nhiều lượt vì mỗi lệnh tối đa ~3 phút: `OCR_BUDGET=140 python3 Tools/ocr_bang_diem.py "Bang diem cu" "Bang diem cu/Bang-diem-cu-OCR.md" ~/tess`.
+- Kết quả OCR: chữ in đọc tốt, **chữ/số viết tay không đọc được** (Tesseract không hợp chữ viết tay). Đã nhận ra sân của 16/20 ảnh: Vân Trì (5), Vũ Yên Đầm lầy (3, khớp 18/18 yard → xác nhận dữ liệu), Vũ Yên Hồ (2), Đồi Rồng (4), **Silk Path Đông Triều (2 ảnh – sân không nằm trong danh sách 7 sân)**; 4 ảnh chưa rõ (031026a, 041026, 221125a, "Bang diem golt").
+- **Sửa dữ liệu Vân Trì theo bảng điểm in:** lỗ 9 = 509 yd, lỗ 15 = 318 yd (GolfPass ghi 506/303); tổng 6.032 yd khớp tee Regular.
+
+**Tồn tại**
+- Điểm từng lỗ và tên người chơi viết tay trên 20 ảnh chưa số hoá. Phương án: (a) anh Dũng nhập tay theo ảnh; (b) đính kèm ảnh vào chat để trợ lý đọc; (c) dùng nút "PHATECO Caddie đọc ảnh" trong ứng dụng (cần mạng, gửi ảnh cho Claude). Cả (b) và (c) không còn là offline.
+- Silk Path Đông Triều chưa có trong `COURSES` (chưa tra dữ liệu thật).
+- Deeplink ngân hàng chỉ dùng 5 mã app đã thấy trong tài liệu VietQR; Vietcombank/Techcombank chưa kiểm chứng mã app nên chưa đưa vào. Deeplink cần thử trên điện thoại thật.
+- Màu theo mệnh: tính theo năm âm lịch; ai sinh tháng 1–2 dương lịch phải chọn đúng "sinh trước Tết".
+- Lưu ý đạo đức: lời mời ủng hộ do nhân viên gửi tới lãnh đạo qua ứng dụng công ty – nên hỏi ý kiến lãnh đạo/quy định nội bộ trước khi bật cho tất cả; hiện đã giới hạn tần suất và có nút tắt.
+
+**Kinh nghiệm**
+- `classList.toggle(name, undefined)` sẽ đảo trạng thái – luôn ép kiểu boolean (`!!`).
+- Giá trị lấy từ `<select>` là chuỗi: `"0"` vẫn là truthy → so sánh `=== "1"`.
+- Tiến trình nền (`nohup … &`) trong device_bash bị dừng khi lệnh kết thúc → chia việc thành lượt < 3 phút, có bộ nhớ đệm.
+- device_stage_files hay làm rớt kết nối với ảnh lớn; xử lý ngay trên máy anh Dũng bằng device_bash.
+
+## 3c. Cập nhật bản 4 (02/12/2026, tối)
+**Đã làm**
+- **Mỗi điện thoại = 1 hồ sơ** (mỗi sếp một máy): bỏ danh sách hồ sơ, bỏ thêm/xoá hồ sơ.
+- **Mệnh chạy ngầm:** không hiển thị mệnh/màu hợp/ghi chú màu ở bất kỳ đâu; app tự tính mệnh từ năm sinh (mọi năm, theo bảng nạp âm) và đổi màu + logo trong app. Biểu tượng trên màn hình chính (manifest) cố định màu Thổ – không đổi theo người được.
+- **Xưng hô trong lời mời ủng hộ** (anh Dũng sinh 1977, hằng số `DUNG_YEAR`): sếp sinh trước 1977 → "em Dũng"; cùng 1977 → tên có "Hưởng/Huong" → "ông Dũng", còn lại "bạn Dũng"; sinh sau 1977 → "anh Dũng". Hàm `dungCall()` trong `src/v4.js`.
+- Tiêu đề phụ: "Caddy riêng của sếp".
+- **Túi gậy:** chọn hãng (Honma, Titleist, Callaway, TaylorMade, Ping, Mizuno, Srixon, Cleveland, XXIO, Yamaha, PXG, Cobra, Bridgestone, Wilson, Majesty, Epon, Ben Hogan, Odyssey, Scotty Cameron, Khác) + mẫu cho từng gậy, đặt nhanh một hãng cho cả bộ, **chụp ảnh để AI nhận diện** (cần kết nối AI; gậy chưa chắc được đánh dấu).
+- **Sân:** khi chọn sân hiện biểu đồ điểm của sếp ở sân đó (số trận, TB, tốt nhất, đường phong độ) + biểu đồ 18 lỗ (gậy trên par TB, đỏ = hay mất gậy); ghi chú từng lỗ như cũ.
+- **Người chơi cùng:** chip có nút × để bỏ, ô thêm tên mới (tự thêm vào danh sách bạn chơi) – ở màn Bắt đầu trận, trong trận đang chơi, và trong form Trận sắp tới.
+- **Kết nối AI:** Mục khác → Cài đặt người dùng → *Kết nối PHATECO Caddie AI* (địa chỉ máy chủ + mã truy cập cá nhân). **Không có ô nhập khóa Claude API trên điện thoại** – theo quy tắc dự án số 4; khóa nhập ở máy chủ `backend/worker.js` (Cloudflare Worker, biến bí mật `ANTHROPIC_API_KEY`, `ACCESS_CODES`). Trong trang xem thử claude.ai thì dùng Claude trực tiếp.
+- **Chuyên đề học** viết lại có nguồn: Strokes Gained (Broadie/Columbia, Titleist, Practical Golf), DECADE (Golf Digest, USGA PDF, GOLF.com), WHS (USGA), Luật Golf 2023 (USGA, R&A). Tra cứu 02/12/2026.
+- **GitHub:** đã push https://github.com/nguyenducdungvn/ptc-golf-caddie (nhánh `main`): `src/`, `docs/` (PWA đã đóng gói, có `CNAME` = golf.phateco.vn, `.nojekyll`), `backend/`, `logo/`, `tools/make_pwa.py`, `build.py`, `README.md` (hướng dẫn cài lên iPhone/Android, gắn tên miền, cập nhật).
+- PWA kiểm thử: manifest, biểu tượng, service worker, chạy khi tắt mạng – đạt (`test_pwa.js` ok=true).
+
+**Tồn tại / anh Dũng cần làm**
+1. **Bật GitHub Pages** (công cụ của em không có quyền gọi API Pages, trình duyệt tích hợp không kết nối được): repo → Settings → Pages → Deploy from a branch → `main` + `/docs` → Save → Custom domain `golf.phateco.vn` → Enforce HTTPS.
+2. **DNS:** thêm bản ghi `CNAME golf → nguyenducdungvn.github.io` ở nơi quản lý tên miền phateco.vn.
+3. Cài máy chủ AI theo `backend/README.md` (tạo khóa API + đặt hạn mức chi tiêu).
+4. Công cụ OCR (`Tools/` trong thư mục máy anh) chưa đưa lên GitHub.
+5. Mã truy cập AI nằm trong tệp sao lưu JSON của sếp – không gửi tệp sao lưu cho người khác.
+
+**Kinh nghiệm**
+- Proxy phiên làm việc chặn API GitHub Pages (403) → bật Pages phải làm tay.
+- Playwright Node trong máy ảo cần `executablePath:/opt/pw-browsers/chromium-1243/chrome-linux64/chrome`; test_pwa.js ghi ảnh ra thư mục cha của thư mục kiểm thử – xoá trước khi commit.
+- Ghi đè hàm cũ bằng gán lại (`vCourse=function…`) hoạt động vì `render()` tra tên hàm lúc gọi.
+
+## 4. Lỗi tìm thấy ở demo cũ (golf-demo.html)
+- Caddy chỉ thêm/xoá, không sửa được → đã làm form sửa.
+- Biến toàn cục nạp chồng nhiều lần (vFr khai báo hai lần, hàm bọc nhiều lớp) → khó bảo trì; viết lại.
+- Điểm dưới par bị kẹp về 0 trong chuỗi `s`; biểu đồ theo lỗ dùng `s` → sai với birdie. Bản mới chỉ dùng điểm tuyệt đối.
+- Giả định một người "Tôi"; dữ liệu bạn chơi cố định; "Kết thúc & lưu" không xác nhận.
+- Par/yard 9 sân thật là ước tính (scale từ sân giả). Bản mới dùng scorecard công khai thật.
+
+## 5. Tồn tại / chưa làm
+- **Chưa đọc được 20 ảnh bảng điểm cũ** trong `Bang diem cu/`: kết nối tới máy anh Dũng bị ngắt liên tục khi chuyển ảnh. Chưa có `Bang-diem-cu.md`. Việc tiếp: anh Dũng đính kèm ảnh vào chat (hoặc giữ máy thức + app Claude mở), rồi chuyển thành markdown, liệt kê tên viết tay không rõ để anh xác nhận, và nạp làm dữ liệu thật.
+- Long Biên sân C: hai nguồn mâu thuẫn (par 35 vs 36) → cần scorecard của sân. King's Course (Đồng Mô): yard từng lỗ là ước tính. Đồ Sơn: chỉ số khó mới có 6/18 lỗ. Vân Trì: par 9 lỗ sau suy ra từ yard.
+- Chỉ có tee Trắng theo từng lỗ; tee khác quy đổi theo tỷ lệ.
+- Hình lỗ là minh hoạ, chưa có bản đồ/GPS thật; chưa có thời tiết thật.
+- Chưa có PWA (manifest, service worker, icon), chưa đăng nhập, chưa Google Sheet, chưa backend Claude API.
+- Dữ liệu trong trang artifact chỉ nằm trong trình duyệt đang mở (localStorage); xoá dữ liệu trình duyệt là mất → nhắc sao lưu.
+
+## 6. Kiến trúc mục tiêu (giữ như bản 1, cập nhật lưu trữ)
+```
+Điện thoại sếp (PWA, offline-first, IndexedDB/localStorage)
+  ├─ Sao lưu/khôi phục tệp JSON (đổi máy)
+  └─ (tuỳ chọn) Đăng nhập Google → ghi Google Sheet trong Drive CỦA SẾP (scope drive.file)
+Backend nhỏ (Apps Script / Cloudflare Worker): proxy Claude API, giữ khóa, hạn mức; kiểm tra @phateco.com
+```
+- Vì dữ liệu nằm ở máy/Sheet riêng của từng sếp, việc anh Dũng xem/ghi thay cần cơ chế chia sẻ Sheet do sếp đồng ý.
+
+## 7. Lộ trình đề xuất (cập nhật)
+- GĐ1 (đang làm): bản xem thử → anh Dũng và 1–2 sếp góp ý.
+- GĐ2: đóng gói PWA (có skill `web-app-to-pwa`), host HTTPS (phateco.com hoặc Cloudflare Pages/Netlify), thử cài trên iPhone (Safari → Chia sẻ → Thêm vào MH chính) và Android (Chrome → Cài đặt ứng dụng).
+- GĐ3: Google Sheet trong tài khoản sếp + đăng nhập.
+- GĐ4: backend Claude API (đọc ảnh, tư vấn), thời tiết thật.
+- Nên dùng Claude Code cho GĐ2–4 (nhiều tệp).
+
+## 8. Câu hỏi còn cần anh Dũng chốt
+1. Tên viết tay trên bảng điểm cũ: OCR chỉ gợi ý được các tên Dũng, Hiến, Hưởng, Phong, Hải, Linh, Hùng, Hạnh, Diệp, Hòa, Lương – cần anh Dũng xác nhận ai là ai.
+1b. Có thêm Silk Path Đông Triều vào danh sách sân không? Tên chủ tài khoản BIDV hiển thị có đúng "Nguyễn Đức Dũng"? Đã hỏi ý lãnh đạo về mục mời ủng hộ chưa?
+2. Có bao nhiêu sếp dùng, tên hiển thị thế nào? Ai được ghi nhận thay?
+3. Host ở đâu (phateco.com hay dịch vụ miễn phí)? Ai quản lý tên miền?
+4. @phateco.com có dùng Google Workspace không? (quyết định cách lưu Google Sheet)
+5. Ai giữ tài khoản Claude API, ngân sách/tháng?
+6. Logo ứng dụng: duyệt mẫu hiện tại hay chỉnh (màu, bỏ/giữ vòng cung đỏ)?
+7. Scorecard in của sân Long Biên (sân C) và King's Course để thay số ước tính.
+
+## 9. Kinh nghiệm
+- Chuyển ảnh từ máy anh Dũng bằng device_stage_files làm rớt kết nối (thử 3 lần); đọc tệp văn bản bằng device_bash thì được. Lần sau: thu nhỏ ảnh trên máy trước (Python PIL có sẵn), chuyển từng ảnh một, hoặc nhờ anh đính kèm ảnh vào chat.
+- Trang artifact: không tải tệp trực tiếp được (dùng capability `downloads`), không alert/confirm; có thể gọi Claude bằng capability `sample` (đọc ảnh) – tiện để demo trước khi có backend.
+- Kiểm thử bằng jsdom (tệp t.js) + Playwright chụp màn hình 390 px trước khi xuất bản.
+- Đặt thông tin sân trong một đối tượng `COURSES` có `src` và `conf` cho từng sân để luôn hiển thị nguồn và độ tin cậy.
