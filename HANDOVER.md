@@ -1,4 +1,4 @@
-# PHATECO Golf Caddie – Tài liệu bàn giao (bản 5, 03/12/2026)
+# PHATECO Golf Caddie – Tài liệu bàn giao (bản 6, 03/12/2026)
 
 ## 1. Bối cảnh
 - Chủ dự án: anh Nguyễn Đức Dũng (PHATECO, phateco.com). Anh Dũng không chơi golf; anh ghi nhận và hỗ trợ các sếp chơi golf.
@@ -112,6 +112,24 @@
 - Đọc chữ viết tay: không dùng OCR; thu nhỏ ảnh còn 1.800 px trên máy anh Dũng → device_stage_files (lần này chạy tốt) → đọc từng ảnh, phóng to vùng khó, luôn cộng đối chiếu tổng.
 - Bản PWA phục vụ ở gốc repo; nếu đổi nguồn Pages sang /docs phải sửa lại build.py.
 
+## 3e. Cập nhật bản 6 (03/12/2026) – phiên bản 6.0.0
+**Đã làm**
+- **Sửa lỗi ô "+ Thêm" người chơi cùng hiện chữ mã JS** (nháy kép lồng trong onclick). Nay là ô nhập + nút `data-a="formAddName"`, có gợi ý tên (datalist `#dlNames`).
+- **Lời mời ủng hộ:** thêm lựa chọn mức hiện: "Hài lòng trở lên" / "Chỉ khi Rất hài lòng" (`me().tipLv` 3/4, mặc định 4), bên cạnh tần suất Mỗi trận / 14 ngày / Không hiện.
+- **Câu "do … phát triển":** sếp hơn tuổi anh Dũng (1977) → "em Dũng"; kém tuổi → "anh Dũng"; bằng tuổi → "Dũng" (`devCall()`). Nút cảm ơn vẫn theo xưng hô cũ (bạn/ông Dũng khi bằng tuổi).
+- **Tên:** Ngư = A Ngư = Ngữ (gộp "Ngư"); T.Anh và Văn Anh là hai người khác nhau.
+- **Đọc ảnh bảng điểm làm lại:** sau khi đọc hiện **bảng xác nhận**: bấm ô bất kỳ để sửa; tên người chơi có gợi ý "Có phải: …" (khớp không dấu + khoảng cách Levenshtein) hoặc đánh dấu tên mới; ô điểm chưa rõ **tô cam**; bấm "✅ Xác nhận & lưu" (còn ô cam thì phải bấm lần 2). **Nếu chọn trận đã lên kế hoạch** thì tên, sân, ngày điền sẵn, AI chỉ đọc điểm; lưu xong trận đó rời danh sách sắp tới; người mới tự vào danh sách bạn chơi.
+- **Hướng dẫn lấy Claude API:** `HUONG-DAN-API-CLAUDE.md` (Console platform.claude.com → Billing, Limits, API keys; Worker; mã từng sếp; thu hồi). Cũng có mục thu gọn trong app (Cài đặt → Kết nối PHATECO Caddie AI) và cập nhật `backend/README.md`.
+- **Hình minh hoạ lỗ:** vẫn là hình dáng minh hoạ (không có sơ đồ thật công khai); nhãn nay ghi rõ "par/yard thật" hay "giả định" theo độ tin cậy của sân. Muốn hình đúng thật cần yardage book/sơ đồ → anh nộp vào thư mục `San golf/`.
+- **Thêm sân phía Nam (nguồn GolfPass, tra 02/12/2026):** The Bluffs Hồ Tràm `BLF` (thật, par 71, White 67.1/117); Vũng Tàu Paradise A+B/B+C/C+A `VTPAB/VTPBC/VTPCA` (một phần – SI ghép đôi chưa chắc); Tân Sơn Nhất A+B `TSNAB` (một phần; dữ liệu C/D trên GolfPass trùng sân A nên chưa đưa); Thủ Đức VGCC East `VGE` (thật, 68.0/115) và West `VGW` (một phần – cộng từng lỗ 5.979 yd, GolfPass ghi 5.879). Tổng 23 sân/tổ hợp.
+- **Thư mục `San golf/` trên máy anh** (D:\Cong-viec\03_Ung-dung\PHATECO Golf Caddie\San golf): mỗi sân một thư mục + `README - CACH NOP TAI LIEU SAN.md` (nộp gì, bảng hiện trạng sân nào thiếu). Sân chưa có dữ liệu: Royal Long Hải, Sonadezi Châu Đức, Sông Bé, Twin Doves, Long Thành. `Ds san golf/Du-lieu-san-golf.md` đã sinh lại từ `COURSES`.
+- Kiểm thử: jsdom t.js/t2.js/t4.js không lỗi; Playwright chụp màn xác nhận; test_pwa ok=true. Đã push repo, cập nhật artifact.
+
+**Tồn tại**
+- Chưa thử đọc ảnh bằng AI thật trên golf.phateco.vn vì chưa có máy chủ Worker → cần anh làm theo HUONG-DAN-API-CLAUDE.md.
+- Các tên chưa rõ khác (Tuấn/Tuân, Luận, Phước, Dương, Giang, Chất…) giữ nguyên như phiếu.
+- Sân "Đồng Sông" (nếu có) chưa xác định – không tạo thư mục.
+
 ## 4. Lỗi tìm thấy ở demo cũ (golf-demo.html)
 - Caddy chỉ thêm/xoá, không sửa được → đã làm form sửa.
 - Biến toàn cục nạp chồng nhiều lần (vFr khai báo hai lần, hàm bọc nhiều lớp) → khó bảo trì; viết lại.
@@ -119,42 +137,45 @@
 - Giả định một người "Tôi"; dữ liệu bạn chơi cố định; "Kết thúc & lưu" không xác nhận.
 - Par/yard 9 sân thật là ước tính (scale từ sân giả). Bản mới dùng scorecard công khai thật.
 
-## 5. Tồn tại / chưa làm
-- **Chưa đọc được 20 ảnh bảng điểm cũ** trong `Bang diem cu/`: kết nối tới máy anh Dũng bị ngắt liên tục khi chuyển ảnh. Chưa có `Bang-diem-cu.md`. Việc tiếp: anh Dũng đính kèm ảnh vào chat (hoặc giữ máy thức + app Claude mở), rồi chuyển thành markdown, liệt kê tên viết tay không rõ để anh xác nhận, và nạp làm dữ liệu thật.
-- Long Biên sân C: hai nguồn mâu thuẫn (par 35 vs 36) → cần scorecard của sân. King's Course (Đồng Mô): yard từng lỗ là ước tính. Đồ Sơn: chỉ số khó mới có 6/18 lỗ. Vân Trì: par 9 lỗ sau suy ra từ yard.
-- Chỉ có tee Trắng theo từng lỗ; tee khác quy đổi theo tỷ lệ.
-- Hình lỗ là minh hoạ, chưa có bản đồ/GPS thật; chưa có thời tiết thật.
-- Chưa có PWA (manifest, service worker, icon), chưa đăng nhập, chưa Google Sheet, chưa backend Claude API.
-- Dữ liệu trong trang artifact chỉ nằm trong trình duyệt đang mở (localStorage); xoá dữ liệu trình duyệt là mất → nhắc sao lưu.
+## 5. Tồn tại / chưa làm (cập nhật bản 6)
+- Máy chủ AI (Cloudflare Worker) chưa cài → app dùng tư vấn theo luật có sẵn; đọc ảnh chỉ chạy trong artifact claude.ai.
+- Scorecard in còn thiếu: Long Biên (sân C mâu thuẫn par), King's Course, Sky Lake, Vũ Yên (rating/slope lệch), Silk Path, Vũng Tàu Paradise, Tân Sơn Nhất (A/B, C/D), VGCC West, và các sân miền Nam chưa có dữ liệu.
+- Chỉ có tee Trắng theo từng lỗ; tee khác quy đổi tỷ lệ. Hình lỗ là minh hoạ; chưa GPS/thời tiết thật.
+- Chưa đăng nhập @phateco.com, chưa Google Sheet (dữ liệu ở máy + sao lưu tệp JSON).
+- 2 phiếu "golt" độ phân giải thấp lệch 1–2 gậy.
 
-## 6. Kiến trúc mục tiêu (giữ như bản 1, cập nhật lưu trữ)
+## 6. Kiến trúc mục tiêu
 ```
-Điện thoại sếp (PWA, offline-first, IndexedDB/localStorage)
+Điện thoại sếp (PWA golf.phateco.vn, offline-first, localStorage)
   ├─ Sao lưu/khôi phục tệp JSON (đổi máy)
-  └─ (tuỳ chọn) Đăng nhập Google → ghi Google Sheet trong Drive CỦA SẾP (scope drive.file)
-Backend nhỏ (Apps Script / Cloudflare Worker): proxy Claude API, giữ khóa, hạn mức; kiểm tra @phateco.com
+  └─ (tuỳ chọn) Google Sheet trong Drive CỦA SẾP
+Cloudflare Worker (backend/worker.js): giữ khóa Claude, mã truy cập từng sếp, hạn mức
 ```
-- Vì dữ liệu nằm ở máy/Sheet riêng của từng sếp, việc anh Dũng xem/ghi thay cần cơ chế chia sẻ Sheet do sếp đồng ý.
 
-## 7. Lộ trình đề xuất (cập nhật)
-- GĐ1 (đang làm): bản xem thử → anh Dũng và 1–2 sếp góp ý.
-- GĐ2: đóng gói PWA (có skill `web-app-to-pwa`), host HTTPS (phateco.com hoặc Cloudflare Pages/Netlify), thử cài trên iPhone (Safari → Chia sẻ → Thêm vào MH chính) và Android (Chrome → Cài đặt ứng dụng).
-- GĐ3: Google Sheet trong tài khoản sếp + đăng nhập.
-- GĐ4: backend Claude API (đọc ảnh, tư vấn), thời tiết thật.
-- Nên dùng Claude Code cho GĐ2–4 (nhiều tệp).
+## 7. Lộ trình đề xuất
+- Tiếp theo: anh Dũng cài Worker → thử đọc ảnh thật và tư vấn lỗ trên điện thoại 1–2 sếp.
+- Nộp scorecard/sơ đồ các sân hay chơi vào `San golf/` → cập nhật số liệu và hình lỗ thật.
+- Sau đó: Google Sheet + đăng nhập; thời tiết.
 
 ## 8. Câu hỏi còn cần anh Dũng chốt
-1. Tên viết tay trên bảng điểm cũ: OCR chỉ gợi ý được các tên Dũng, Hiến, Hưởng, Phong, Hải, Linh, Hùng, Hạnh, Diệp, Hòa, Lương – cần anh Dũng xác nhận ai là ai.
-1b. Có thêm Silk Path Đông Triều vào danh sách sân không? Tên chủ tài khoản BIDV hiển thị có đúng "Nguyễn Đức Dũng"? Đã hỏi ý lãnh đạo về mục mời ủng hộ chưa?
-2. Có bao nhiêu sếp dùng, tên hiển thị thế nào? Ai được ghi nhận thay?
-3. Host ở đâu (phateco.com hay dịch vụ miễn phí)? Ai quản lý tên miền?
-4. @phateco.com có dùng Google Workspace không? (quyết định cách lưu Google Sheet)
-5. Ai giữ tài khoản Claude API, ngân sách/tháng?
-6. Logo ứng dụng: duyệt mẫu hiện tại hay chỉnh (màu, bỏ/giữ vòng cung đỏ)?
-7. Scorecard in của sân Long Biên (sân C) và King's Course để thay số ước tính.
+1. Đã hỏi ý lãnh đạo về mục mời ủng hộ chưa? Tên chủ tài khoản BIDV hiển thị đúng "Nguyễn Đức Dũng"?
+2. Danh sách sếp dùng và năm sinh từng người (để xưng hô/mệnh đúng)?
+3. Ai giữ tài khoản Claude API, ngân sách/tháng?
+4. @phateco.com có dùng Google Workspace không?
+5. Logo: duyệt mẫu hiện tại hay chỉnh?
+6. Các sân miền Nam sếp thực sự hay chơi là sân nào (để ưu tiên lấy scorecard)?
 
-## 9. Kinh nghiệm
-- Chuyển ảnh từ máy anh Dũng bằng device_stage_files làm rớt kết nối (thử 3 lần); đọc tệp văn bản bằng device_bash thì được. Lần sau: thu nhỏ ảnh trên máy trước (Python PIL có sẵn), chuyển từng ảnh một, hoặc nhờ anh đính kèm ảnh vào chat.
-- Trang artifact: không tải tệp trực tiếp được (dùng capability `downloads`), không alert/confirm; có thể gọi Claude bằng capability `sample` (đọc ảnh) – tiện để demo trước khi có backend.
-- Kiểm thử bằng jsdom (tệp t.js) + Playwright chụp màn hình 390 px trước khi xuất bản.
-- Đặt thông tin sân trong một đối tượng `COURSES` có `src` và `conf` cho từng sân để luôn hiển thị nguồn và độ tin cậy.
+## 9. Kinh nghiệm (tổng kết đến bản 6)
+- **Cấu trúc mã:** `src/` nhiều tệp (shell.html, courses.js, samples.js, app.js, features.js, v4.js, v5.js, v6.js) → `python3 build.py <phiên bản>` ghép + đóng gói PWA ra gốc repo. Mở rộng bằng cách khai báo lại hàm (khai báo sau thắng) hoặc bọc `var _f=f; f=function(){…}`. Sự kiện qua thuộc tính `data-a/data-c/data-f/data-i` – **không viết onclick nội dòng có chuỗi** (lỗi nháy kép bản 5).
+- **Kiểm thử trước khi đẩy:** jsdom (t.js, t2.js, t4.js trong thư mục làm việc; tiến trình jsdom có thể treo vì timer – đặt timeout), Playwright chụp 390 px, `test_pwa.js` phải ok=true (cần `executablePath` chromium). Xoá ảnh pwa_test_*.png trước khi commit.
+- **Xuất bản:** GitHub Pages phục vụ gốc repo (CNAME golf.phateco.vn, .nojekyll); proxy chặn API Pages → anh tự bật Pages. Artifact claude.ai slug `55bd9a6d-3e40-4347-8752-0b4f0735ea40`, capability `downloads`, `sample{images:true}`.
+- **Dữ liệu sân:** mỗi sân trong `COURSES` có `conf` + `src`; GolfPass là nguồn tốt nhất cho từng lỗ nhưng hay sai/trùng ở sân nhiều tổ hợp và chỉ số khó ghép đôi → luôn cộng kiểm tổng yard, ghi "partial" khi lệch. Bảng điểm in của sân là chuẩn.
+- **Ảnh viết tay:** không dùng OCR; thu nhỏ 1.800 px trên máy anh → device_stage_files → đọc bằng mắt, cộng đối chiếu tổng. Δ = birdie.
+- **Máy anh Dũng:** thư mục `D:\Cong-viec\03_Ung-dung\PHATECO Golf Caddie` (`$HOME/mnt/PHATECO Golf Caddie` trong device_bash). **Không đọc `Thong tin github.txt`.** Xoá tệp cần xin quyền mỗi phiên.
+- **Xưng hô:** gọi người dùng là "sếp"; anh Dũng sinh 1977; các sếp 1969/1975/1976/1977; "caddie" (không "caddy").
+- **Cuộc trò chuyện dài sẽ bị nén ngữ cảnh** → mỗi lần làm xong cập nhật bàn giao này và nhắc anh chuyển khung chat mới.
+
+## 10. Lời nhắc để dán vào khung chat mới
+```
+Tiếp tục dự án PHATECO Golf Caddie. Đọc tài liệu bàn giao bản 6 (Project: claude/PHATECO-Golf-Caddie-handover.md; hoặc HANDOVER.md trong repo nguyenducdungvn/ptc-golf-caddie; hoặc thư mục máy D:\Cong-viec\03_Ung-dung\PHATECO Golf Caddie). Mã nguồn ở src/ trong repo, dựng bằng python3 build.py <phiên bản>, app chạy ở golf.phateco.vn (hiện 6.0.0). Tóm tắt hiện trạng vài dòng, nhắc các câu hỏi mục 8, rồi hỏi tôi làm việc nào tiếp. Xưng tôi là "anh Dũng", gọi người dùng app là "sếp". Không đọc tệp Thong tin github.txt.
+```

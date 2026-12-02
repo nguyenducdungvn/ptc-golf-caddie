@@ -3,7 +3,7 @@
 Vì sao cần: khóa Claude API **không được** nằm trên điện thoại (ai có máy hoặc xem mã trang đều lấy được và dùng tốn tiền). Khóa chỉ nằm ở máy chủ này; mỗi sếp nhận một **mã truy cập cá nhân**.
 
 ## Cài một lần (anh Dũng làm, ~10 phút)
-1. Tạo tài khoản Claude API tại https://console.anthropic.com → tạo **API key**, đặt **giới hạn chi tiêu/tháng** (Billing → Limits).
+1. Tạo tài khoản Claude API tại https://platform.claude.com (Claude Console) → tạo **API key**, đặt **giới hạn chi tiêu/tháng** (Limits). Chi tiết: ../HUONG-DAN-API-CLAUDE.md.
 2. Đăng nhập https://dash.cloudflare.com → **Workers & Pages → Create → Worker** → đặt tên `ptc-golf-ai` → **Edit code** → dán toàn bộ `worker.js` → **Deploy**.
 3. Worker → **Settings → Variables and Secrets**:
    - `ANTHROPIC_API_KEY` (Secret) = khóa ở bước 1
