@@ -152,6 +152,7 @@
 - Logo Smart Caddie thêm **cờ golf trên green** (nhận ra ngay là golf); tên dưới biểu tượng điện thoại “Smart Golf”; tiêu đề phụ “Caddie golf riêng của bạn”.
 - App gửi kèm **mã máy ẩn danh** (`devId()`, localStorage `caddie-dev-id`, không nằm trong tệp sao lưu). Lỗi từ máy chủ hiện thông báo tiếng Việt (`AI_ERR`).
 - Worker: log theo người + máy; nếu gắn KV `CADDIE_KV`: giới hạn `MAX_DEVICES` (2) máy/mã, `DAILY_LIMIT` (80) lượt/ngày, `/stats?admin=` xem thống kê, `/reset?admin=&who=` xoá máy cũ khi đổi điện thoại. Hướng dẫn: backend/README.md mục “Biết mã của ai bị lộ”.
+- **Kết nối AI gọn (6.2.1 / Smart 1.1.1):** bỏ hết hướng dẫn lấy API trong app (cả thẻ “Hướng dẫn cài AI” của v6). Chỉ còn dòng “Liên hệ Dũng – SĐT 0983 041 223 để nhận mã kết nối” + ô **Mã kết nối**. Địa chỉ máy chủ điền sẵn: `https://ptc-golf-ai.nddzungx.workers.dev` / `https://smart-caddie-ai.nddzungx.workers.dev` (giấu trong “Nâng cao”) → **Worker phải đặt đúng hai tên này**.
 - Một mã truy cập dùng được trên nhiều máy (mặc định tối đa 2 khi có KV). Khóa Claude API là một khóa duy nhất trên máy chủ, không ai cầm.
 
 ## 4. Lỗi tìm thấy ở demo cũ (golf-demo.html)
@@ -212,5 +213,5 @@ Cloudflare Worker (backend/worker.js): giữ khóa Claude, mã truy cập từng
 
 ## 10. Lời nhắc để dán vào khung chat mới
 ```
-Tiếp tục dự án PHATECO Golf Caddie. Đọc tài liệu bàn giao bản 7 (Project: claude/PHATECO-Golf-Caddie-handover.md; hoặc HANDOVER.md trong repo nguyenducdungvn/ptc-golf-caddie; hoặc thư mục máy D:\Cong-viec\03_Ung-dung\PHATECO Golf Caddie). Mã nguồn ở src/ trong repo, dựng bằng python3 build.py <phiên bản>, app chạy ở golf.phateco.vn (hiện 6.2.0); bản cho khách ngoài ở repo nguyenducdungvn/smart-caddie (caddie.gieomamsuckhoe.com, 1.1.0). Tóm tắt hiện trạng vài dòng, nhắc các câu hỏi mục 8, rồi hỏi tôi làm việc nào tiếp. Xưng tôi là "anh Dũng", gọi người dùng app là "sếp". Không đọc tệp Thong tin github.txt.
+Tiếp tục dự án PHATECO Golf Caddie. Đọc tài liệu bàn giao bản 7 (Project: claude/PHATECO-Golf-Caddie-handover.md; hoặc HANDOVER.md trong repo nguyenducdungvn/ptc-golf-caddie; hoặc thư mục máy D:\Cong-viec\03_Ung-dung\PHATECO Golf Caddie). Mã nguồn ở src/ trong repo, dựng bằng python3 build.py <phiên bản>, app chạy ở golf.phateco.vn (hiện 6.2.1); bản cho khách ngoài ở repo nguyenducdungvn/smart-caddie (caddie.gieomamsuckhoe.com, 1.1.1). Tóm tắt hiện trạng vài dòng, nhắc các câu hỏi mục 8, rồi hỏi tôi làm việc nào tiếp. Xưng tôi là "anh Dũng", gọi người dùng app là "sếp". Không đọc tệp Thong tin github.txt.
 ```
