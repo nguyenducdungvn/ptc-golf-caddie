@@ -112,7 +112,7 @@
 - Đọc chữ viết tay: không dùng OCR; thu nhỏ ảnh còn 1.800 px trên máy anh Dũng → device_stage_files (lần này chạy tốt) → đọc từng ảnh, phóng to vùng khó, luôn cộng đối chiếu tổng.
 - Bản PWA phục vụ ở gốc repo; nếu đổi nguồn Pages sang /docs phải sửa lại build.py.
 
-## 3e. Cập nhật bản 6 (03/12/2026) – phiên bản 6.0.0
+## 3e. Cập nhật bản 6 (03/12/2026) – phiên bản 6.0.1
 **Đã làm**
 - **Sửa lỗi ô "+ Thêm" người chơi cùng hiện chữ mã JS** (nháy kép lồng trong onclick). Nay là ô nhập + nút `data-a="formAddName"`, có gợi ý tên (datalist `#dlNames`).
 - **Lời mời ủng hộ:** thêm lựa chọn mức hiện: "Hài lòng trở lên" / "Chỉ khi Rất hài lòng" (`me().tipLv` 3/4, mặc định 4), bên cạnh tần suất Mỗi trận / 14 ngày / Không hiện.
@@ -121,7 +121,7 @@
 - **Đọc ảnh bảng điểm làm lại:** sau khi đọc hiện **bảng xác nhận**: bấm ô bất kỳ để sửa; tên người chơi có gợi ý "Có phải: …" (khớp không dấu + khoảng cách Levenshtein) hoặc đánh dấu tên mới; ô điểm chưa rõ **tô cam**; bấm "✅ Xác nhận & lưu" (còn ô cam thì phải bấm lần 2). **Nếu chọn trận đã lên kế hoạch** thì tên, sân, ngày điền sẵn, AI chỉ đọc điểm; lưu xong trận đó rời danh sách sắp tới; người mới tự vào danh sách bạn chơi.
 - **Hướng dẫn lấy Claude API:** `HUONG-DAN-API-CLAUDE.md` (Console platform.claude.com → Billing, Limits, API keys; Worker; mã từng sếp; thu hồi). Cũng có mục thu gọn trong app (Cài đặt → Kết nối PHATECO Caddie AI) và cập nhật `backend/README.md`.
 - **Hình minh hoạ lỗ:** vẫn là hình dáng minh hoạ (không có sơ đồ thật công khai); nhãn nay ghi rõ "par/yard thật" hay "giả định" theo độ tin cậy của sân. Muốn hình đúng thật cần yardage book/sơ đồ → anh nộp vào thư mục `San golf/`.
-- **Thêm sân phía Nam (nguồn GolfPass, tra 02/12/2026):** The Bluffs Hồ Tràm `BLF` (thật, par 71, White 67.1/117); Vũng Tàu Paradise A+B/B+C/C+A `VTPAB/VTPBC/VTPCA` (một phần – SI ghép đôi chưa chắc); Tân Sơn Nhất A+B `TSNAB` (một phần; dữ liệu C/D trên GolfPass trùng sân A nên chưa đưa); Thủ Đức VGCC East `VGE` (thật, 68.0/115) và West `VGW` (một phần – cộng từng lỗ 5.979 yd, GolfPass ghi 5.879). Tổng 23 sân/tổ hợp.
+- **Thêm sân phía Nam (nguồn GolfPass, tra 02/12/2026):** The Bluffs Hồ Tràm `BLF` (thật, par 71, White 67.1/117); Vũng Tàu Paradise A+B/B+C/C+A `VTPAB/VTPBC/VTPCA` (một phần – SI ghép đôi chưa chắc); Tân Sơn Nhất A+B `TSNAB` (một phần, chỉ số khó 9 lỗ sau quy đổi số chẵn; dữ liệu C/D trên GolfPass trùng sân A nên chưa đưa); Thủ Đức VGCC East `VGE` (một phần – tổng yard lệch 37 so với GolfPass, 68.0/115) và West `VGW` (một phần – cộng từng lỗ 5.979 yd, GolfPass ghi 5.879). Tổng 23 sân/tổ hợp.
 - **Thư mục `San golf/` trên máy anh** (D:\Cong-viec\03_Ung-dung\PHATECO Golf Caddie\San golf): mỗi sân một thư mục + `README - CACH NOP TAI LIEU SAN.md` (nộp gì, bảng hiện trạng sân nào thiếu). Sân chưa có dữ liệu: Royal Long Hải, Sonadezi Châu Đức, Sông Bé, Twin Doves, Long Thành. `Ds san golf/Du-lieu-san-golf.md` đã sinh lại từ `COURSES`.
 - Kiểm thử: jsdom t.js/t2.js/t4.js không lỗi; Playwright chụp màn xác nhận; test_pwa ok=true. Đã push repo, cập nhật artifact.
 
@@ -177,5 +177,5 @@ Cloudflare Worker (backend/worker.js): giữ khóa Claude, mã truy cập từng
 
 ## 10. Lời nhắc để dán vào khung chat mới
 ```
-Tiếp tục dự án PHATECO Golf Caddie. Đọc tài liệu bàn giao bản 6 (Project: claude/PHATECO-Golf-Caddie-handover.md; hoặc HANDOVER.md trong repo nguyenducdungvn/ptc-golf-caddie; hoặc thư mục máy D:\Cong-viec\03_Ung-dung\PHATECO Golf Caddie). Mã nguồn ở src/ trong repo, dựng bằng python3 build.py <phiên bản>, app chạy ở golf.phateco.vn (hiện 6.0.0). Tóm tắt hiện trạng vài dòng, nhắc các câu hỏi mục 8, rồi hỏi tôi làm việc nào tiếp. Xưng tôi là "anh Dũng", gọi người dùng app là "sếp". Không đọc tệp Thong tin github.txt.
+Tiếp tục dự án PHATECO Golf Caddie. Đọc tài liệu bàn giao bản 6 (Project: claude/PHATECO-Golf-Caddie-handover.md; hoặc HANDOVER.md trong repo nguyenducdungvn/ptc-golf-caddie; hoặc thư mục máy D:\Cong-viec\03_Ung-dung\PHATECO Golf Caddie). Mã nguồn ở src/ trong repo, dựng bằng python3 build.py <phiên bản>, app chạy ở golf.phateco.vn (hiện 6.0.1). Tóm tắt hiện trạng vài dòng, nhắc các câu hỏi mục 8, rồi hỏi tôi làm việc nào tiếp. Xưng tôi là "anh Dũng", gọi người dùng app là "sếp". Không đọc tệp Thong tin github.txt.
 ```
