@@ -1,4 +1,4 @@
-# PHATECO Golf Caddie – Tài liệu bàn giao (bản 9, 04/12/2026)
+# PHATECO Golf Caddie – Tài liệu bàn giao (bản 10, 04/12/2026)
 
 ## 1. Bối cảnh
 - Chủ dự án: anh Nguyễn Đức Dũng (PHATECO, phateco.com). Anh Dũng không chơi golf; anh ghi nhận và hỗ trợ các sếp chơi golf.
@@ -216,9 +216,22 @@
 1. Dán lại `backend/worker.js` vào **ptc-golf-ai** và **smart-caddie-ai** (để có hạn dùng + `/renew` + tiếng Anh). Muốn đặt hạn: thêm `:YYYY-MM-DD` sau mã trong `ACCESS_CODES`.
 2. Kiểm tra **ndd.phateco@gmail.com là email đăng ký PayPal** và tài khoản nhận được tiền (tài khoản PayPal Việt Nam có thể bị giới hạn nhận thanh toán) – bấm thử "Pay with PayPal" $1 từ tài khoản khác. Em chưa thử được thanh toán thật.
 3. Khách dùng khóa riêng: chưa thử với khóa thật (môi trường của em không gọi được api.anthropic.com).
-4. Sân **Sono Felice Country Club Hải Phòng (OceanRiver)** – sếp Tùng chơi 2 lần (vHandicap: 71.5/139) – chưa có trong COURSES; cần scorecard.
+4. ~~Sân Sono Felice~~ – đã thêm ở bản 10 (dữ liệu web, cần bảng điểm in để xác nhận).
 5. Sếp Tùng đánh tee **Xanh** trên vHandicap → nên đặt Tee hay đánh = Xanh trong Cài đặt để HDC ước tính sát vHandicap.
 6. Bản dịch tiếng Anh là dịch theo cụm – câu ghép số + chữ đôi chỗ chưa tự nhiên (vd "1 rounds"); sửa trong `brand/en.tsv` rồi build lại.
+
+## 3i. Cập nhật bản 10 (04/12/2026) – PHATECO 6.5.0 + Smart Personal Caddie 1.4.0
+**Yêu cầu:** thêm sân Sono Felice (tự tìm trên mạng); khi gặp sân chưa có thì tự tìm, người dùng xác nhận rồi tự bổ sung; dán mã Worker giúp hoặc hướng dẫn chi tiết.
+
+**Đã làm**
+- **Sân Sono Felice – Ocean/River** (`SFOR`, conf partial): par 71, yard tee Trắng 5.996, chỉ số khó theo GolfPass River/Ocean (lỗ 18 bỏ trống → suy ra 16); Blue 71.5/139 theo vHandicap, Black 74.9/142 & White 69.3/132 theo dòng Metrics GolfPass. Hole19 ghi bảng khác (par 72, 6.634 yd Black) – cần bảng điểm in để xác nhận thứ tự 2 sân 9 lỗ. Tra cứu 04/12/2026. Tổng 24 sân/tổ hợp.
+- **`src/v10.js` – Tìm sân mới:** tab Sân có nút **🔎 Tìm sân mới** / **✍️ Nhập tay**. Tìm bằng AI có tìm kiếm web (`aiAsk(..., {web:true})` → Worker thêm `web_search_20250305`), trả JSON (tên, CLB, địa điểm, tối đa 3 tổ hợp 18 lỗ: par/yard/SI/tee, ghi chú mâu thuẫn, nguồn). **Bảng xác nhận** sửa được mọi ô, tổ hợp thiếu số tự bỏ chọn; bấm "Đúng, thêm sân" → `S.customCourses` (conf partial, ghi nguồn + ngày; có nút gửi email cho Dũng để đưa vào danh sách chung). Cảnh báo khi tên gần giống sân đã có. Không có AI → mở Google tìm scorecard hoặc nhập tay. Sân tự thêm xoá được nếu chưa có trận.
+- **Đọc ảnh bảng điểm:** prompt xin thêm `course_name`; sân trên phiếu không có trong danh sách → thẻ "Sân trên phiếu là … chưa có trong danh sách" với nút **🏌️ Lấy thông tin sân từ ảnh này** (đọc hàng PAR/YARD/HDCP in sẵn, conf real) và **🔎 Tìm sân mới**; xác nhận xong phiếu tự chọn sân mới.
+- **Worker** (cả hai repo): `web` → công cụ tìm kiếm web, `max_tokens` 4000, xử lý `pause_turn` (tối đa 3 lượt, gộp chữ các lượt), log `web` + `searches`. Thử bằng Node.
+- **Smart, khóa riêng:** gọi thẳng Claude cũng có công cụ tìm web + `pause_turn`; lớp "trả lời tiếng Anh" chuyển ra ngoài cùng (trước đây đường khóa riêng bỏ qua). Từ điển en.tsv thêm chữ v10.
+- Kiểm thử: `tools/guide/test_v10.py` (PHATECO 12/12, Smart 13/13), test_v8/test_v9 vẫn đạt.
+
+**Anh Dũng cần làm thêm:** bật **Web search** trên Claude Console (Settings → Privacy) – nếu không, nút "Tìm trên mạng" báo lỗi; dán Worker mới (đã gồm cả phần bản 9).
 
 ## 4. Lỗi tìm thấy ở demo cũ (golf-demo.html)
 - Caddy chỉ thêm/xoá, không sửa được → đã làm form sửa.
@@ -287,5 +300,5 @@ Cloudflare Worker (backend/worker.js): giữ khóa Claude, mã truy cập từng
 
 ## 10. Lời nhắc để dán vào khung chat mới
 ```
-Tiếp tục dự án PHATECO Golf Caddie. Đọc tài liệu bàn giao bản 9 (Project: claude/PHATECO-Golf-Caddie-handover.md; hoặc HANDOVER.md trong repo nguyenducdungvn/ptc-golf-caddie; hoặc thư mục máy D:\Cong-viec\03_Ung-dung\PHATECO Golf Caddie). Mã nguồn ở src/ trong repo, dựng bằng python3 build.py <phiên bản>, app chạy ở golf.phateco.vn (hiện 6.4.0); bản cho khách ngoài ở repo nguyenducdungvn/smart-caddie (caddie.gieomamsuckhoe.com, 1.3.0). Tóm tắt hiện trạng vài dòng, nhắc các câu hỏi mục 8, rồi hỏi tôi làm việc nào tiếp. Xưng tôi là "anh Dũng", gọi người dùng app là "sếp". Không đọc tệp Thong tin github.txt.
+Tiếp tục dự án PHATECO Golf Caddie. Đọc tài liệu bàn giao bản 10 (Project: claude/PHATECO-Golf-Caddie-handover.md; hoặc HANDOVER.md trong repo nguyenducdungvn/ptc-golf-caddie; hoặc thư mục máy D:\Cong-viec\03_Ung-dung\PHATECO Golf Caddie). Mã nguồn ở src/ trong repo, dựng bằng python3 build.py <phiên bản>, app chạy ở golf.phateco.vn (hiện 6.5.0); bản cho khách ngoài ở repo nguyenducdungvn/smart-caddie (caddie.gieomamsuckhoe.com, 1.4.0). Tóm tắt hiện trạng vài dòng, nhắc các câu hỏi mục 8, rồi hỏi tôi làm việc nào tiếp. Xưng tôi là "anh Dũng", gọi người dùng app là "sếp". Không đọc tệp Thong tin github.txt.
 ```
