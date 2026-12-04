@@ -1,4 +1,4 @@
-# PHATECO Golf Caddie – Tài liệu bàn giao (bản 8, 03/12/2026)
+# PHATECO Golf Caddie – Tài liệu bàn giao (bản 9, 04/12/2026)
 
 ## 1. Bối cảnh
 - Chủ dự án: anh Nguyễn Đức Dũng (PHATECO, phateco.com). Anh Dũng không chơi golf; anh ghi nhận và hỗ trợ các sếp chơi golf.
@@ -186,6 +186,40 @@
 3. Chưa thử được trên iPhone/Android thật: kéo 4 góc, 2 ngón phóng to, `createImageBitmap` trên Safari cũ (đã có dự phòng).
 4. Nếu chữ viết tay vẫn đọc kém: đặt `MODEL_VISION = claude-opus-5-5` (đắt hơn) và theo dõi chi phí.
 
+## 3h. Cập nhật bản 9 (04/12/2026) – PHATECO 6.4.0 + Smart Personal Caddie 1.3.0
+**Yêu cầu anh Dũng:** so sánh với vHandicap; ô tip chỉ hiện khi rất hài lòng với caddie (trận từ hài lòng trở lên); bản ngoài thêm tiếng Anh + chuyển đổi, tip PayPal (ndd.phateco@gmail.com), khách tự nhập khóa API, nút xin gia hạn mã; rà soát và đẩy cả hai bản.
+
+**Đã làm – mã chung `src/v9.js` (thêm `/*V9*/` vào shell.html và SRC của cả hai build.py)**
+- **Điều kiện lời mời ủng hộ (mặc định):** câu 2 (PHATECO/Smart Caddie phục vụ) = *Rất hài lòng* **và** câu 1 (trận đấu) ≥ *Hài lòng*. Nhãn câu 1 đổi: Chưa như ý / Tạm ổn / **Hài lòng** / Tuyệt vời. Cài đặt `tipLv`: "4" = mặc định trên; "3" = Caddie từ Hài lòng trở lên. Tần suất `tipOn` 1/14/0 như cũ. Hàm `tipOk(R)`.
+- **Hạn dùng mã kết nối:** Worker trả `who`/`until` (và lỗi `expired`); app lưu `S.ai.until/who/expired`. Còn ≤7 ngày hoặc hết hạn → thẻ ở Tổng quan + trong Kết nối AI; nút **📩 Xin gia hạn** mở bảng gửi email (PHATECO: nddung@phateco.com, Smart: ndd.phateco@gmail.com), SMS, Zalo (sao chép rồi mở zalo.me/0983041223), đồng thời gọi `POST /renew`. Nội dung có tên mã, hạn cũ, 4 ký tự cuối mã, mã máy – không gửi cả mã.
+- **HDC ước tính** dùng rating/slope của **đúng tee đã đánh** (trước luôn dùng tee Trắng). Thêm rating/slope tee Xanh theo vHandicap (`VHC_BLUE`): Ruby Tree 71.6/134, Dragon B+C 72.1/134, Vinpearl Marsh 73.9/141; Vân Trì 72/143 và Silk Path 73.9/147 khớp dữ liệu cũ.
+- Lịch sử đánh giá hiện tip theo đơn vị (đ hoặc $).
+
+**Worker (`backend/worker.js` cả hai repo):** `ACCESS_CODES` dạng `ten:MA[:YYYY-MM-DD]`; hết hạn → 403 `expired`; `/renew` ghi KV `renew:<ten>` (xem ở `/stats`: `han_dung`, `het_han`, `xin_gia_han`); nhận `lang` → system prompt tiếng Anh. Đã thử bằng Node (mã hết hạn, còn hạn, không hạn, renew, mã sai, stats).
+
+**Smart Caddie riêng (`brand/v9s.js`, `brand/i18n.js`, `brand/en.tsv`)**
+- **Tiếng Anh + chuyển đổi:** nút EN/VI ở đầu trang và thẻ "Ngôn ngữ / Language" ở Mục khác; lưu `smart-caddie-lang`; mặc định theo ngôn ngữ máy (vi → Tiếng Việt, khác → English). Dịch bằng từ điển ~1.000 cụm (`brand/en.tsv`, thay cụm dài trước, không cắt giữa từ, chỉ dịch chữ hiển thị/placeholder/title – không đổi dữ liệu người dùng). Chèn SAU bước đổi "sếp→bạn" trong build.py. Câu hỏi AI kèm yêu cầu trả lời tiếng Anh + Worker nhận `lang`.
+- **Tip PayPal (chỉ khi tiếng Anh):** $3 / $5 / $10 / tự nhập ($1–500) → nút "Pay with PayPal" (link `cgi-bin/webscr?cmd=_xclick&business=ndd.phateco@gmail.com&currency_code=USD`), "Copy PayPal email", vẫn có lựa chọn VietQR. Lưu tip với `cur:"USD"`.
+- **Khóa Claude API riêng của khách:** Cài đặt → Cách kết nối AI → "Khóa Claude API của tôi": ô khóa (localStorage `smart-caddie-own-key`, **không** nằm trong `S` nên không vào tệp sao lưu), chọn model (Sonnet/Opus/Haiku 5.5), gọi thẳng `api.anthropic.com` với `anthropic-dangerous-direct-browser-access: true`, báo lỗi khóa sai/hết tiền, nút xoá khóa. Có cảnh báo đặt hạn mức chi tiêu.
+- Đầu trang hẹp: tiêu đề xuống dòng, nút EN/VI gọn (đo 360/390 px không tràn).
+
+**Kiểm thử:** `tools/guide/test_v9.py <repo> ptc|smart` (Playwright, máy chủ AI + Anthropic giả lập): PHATECO 14/14, Smart 40/40 (vi-VN + en-US); test_v8 21/21; quét 13 màn hình + ~40 nút/form không lỗi JS. Chữ tiếng Việt còn sót ở giao diện tiếng Anh chỉ là tên riêng (sân, người, "Dũng").
+
+**Câu hỏi anh Dũng: "mã tôi cấp hết hạn, đổi thời gian thì giá trị cũ dùng tiếp được không?"** – Có, với Worker mới: chỉ sửa ngày trong `ACCESS_CODES` rồi Deploy; mã giữ nguyên, khách không nhập lại, dữ liệu trên máy không mất. Worker cũ (đang chạy) chưa có hạn dùng – mã không bao giờ tự hết hạn cho đến khi anh xoá. Khóa Claude API (sk-ant-…) thì không tự hết hạn; chỉ dừng khi bị thu hồi hoặc hết tiền trả trước.
+
+**So sánh với vHandicap (tra 04/12/2026, nguồn: trang App Store của vHandicap Golf + ảnh màn hình anh gửi)**
+- vHandicap mạnh ở phần cộng đồng mà mình không cạnh tranh: hệ thống handicap quốc gia được VGA công nhận theo WHS, bạn cùng flight xác thực điểm, chứng chỉ handicap, xếp hạng, livescore, giải đấu, CLB, mạng xã hội, Yard Book (gói trả phí).
+- PHATECO Caddie / Smart Caddie vượt ở phần cá nhân: tư vấn từng lỗ theo túi gậy + lịch sử lỗ + ghi chú riêng; AI đọc bảng điểm viết tay (kể cả phiếu ghi số trên par, ký hiệu Δ) và nhập hàng loạt trận cũ; đối đầu chi tiết với từng bạn chơi theo lỗ chung (thắng–thua–hoà, chênh quy 18 lỗ, biểu đồ 12 tháng, nhóm Bạn thân/Khách hàng thân); lỗ hay mất điểm, phong độ theo loại lỗ và khung giờ tee; kế hoạch trước trận; chế độ tập trung; chạy khi mất mạng; dữ liệu chỉ trên máy.
+- Gợi ý tận dụng: vHandicap là nguồn rating/slope theo tee đáng tin (đã dùng cho tee Xanh); có thể làm "nhập từ ảnh lịch sử vHandicap" (ngày, sân, tee, gross) để đồng bộ phong độ.
+
+**Tồn tại / anh Dũng cần làm**
+1. Dán lại `backend/worker.js` vào **ptc-golf-ai** và **smart-caddie-ai** (để có hạn dùng + `/renew` + tiếng Anh). Muốn đặt hạn: thêm `:YYYY-MM-DD` sau mã trong `ACCESS_CODES`.
+2. Kiểm tra **ndd.phateco@gmail.com là email đăng ký PayPal** và tài khoản nhận được tiền (tài khoản PayPal Việt Nam có thể bị giới hạn nhận thanh toán) – bấm thử "Pay with PayPal" $1 từ tài khoản khác. Em chưa thử được thanh toán thật.
+3. Khách dùng khóa riêng: chưa thử với khóa thật (môi trường của em không gọi được api.anthropic.com).
+4. Sân **Sono Felice Country Club Hải Phòng (OceanRiver)** – sếp Tùng chơi 2 lần (vHandicap: 71.5/139) – chưa có trong COURSES; cần scorecard.
+5. Sếp Tùng đánh tee **Xanh** trên vHandicap → nên đặt Tee hay đánh = Xanh trong Cài đặt để HDC ước tính sát vHandicap.
+6. Bản dịch tiếng Anh là dịch theo cụm – câu ghép số + chữ đôi chỗ chưa tự nhiên (vd "1 rounds"); sửa trong `brand/en.tsv` rồi build lại.
+
 ## 4. Lỗi tìm thấy ở demo cũ (golf-demo.html)
 - Caddy chỉ thêm/xoá, không sửa được → đã làm form sửa.
 - Biến toàn cục nạp chồng nhiều lần (vFr khai báo hai lần, hàm bọc nhiều lớp) → khó bảo trì; viết lại.
@@ -209,6 +243,7 @@ Cloudflare Worker (backend/worker.js): giữ khóa Claude, mã truy cập từng
 ```
 
 ## 7. Lộ trình đề xuất
+- **Ngay tiếp theo (bản 9):** anh Dũng dán Worker mới cho cả hai máy chủ → thử nút Xin gia hạn (đặt một mã thử hạn hôm qua) → thử PayPal $1 → gửi link Smart Caddie (tiếng Anh) cho 1–2 khách nước ngoài.
 - **Ngay tiếp theo (bản 8):** anh Dũng dán Worker mới → thử chụp bảng điểm thật trên điện thoại (cả mạng 4G yếu) → gửi PDF hướng dẫn + lời giới thiệu cho 4 sếp, phát mã kết nối.
 - **Ngay tiếp theo (bản 7):** phát mã cho 3 sếp còn lại; thử đọc ảnh bảng điểm thật + nhập trận cũ trên điện thoại; xem /stats sau vài ngày; kiểm tra Smart Caddie với mã khách thật; tra dữ liệu sân Đà Nẵng/Hội An.
 - Tiếp theo: anh Dũng cài Worker → thử đọc ảnh thật và tư vấn lỗ trên điện thoại 1–2 sếp.
@@ -236,7 +271,7 @@ Cloudflare Worker (backend/worker.js): giữ khóa Claude, mã truy cập từng
 - Worker `ptc-golf-ai`: đã tạo, mã mới chạy đúng (kiểm: / → not_found, mã giả → bad_code). KV riêng `ptc-kv` (id 8ba8ec…) đã nối `CADDIE_KV`. Biến ANTHROPIC_API_KEY / ACCESS_CODES / ADMIN_CODE đã nhập; **03/12/2026 anh Dũng kết nối thử 1 sếp thành công** (Kiểm tra kết nối ✅).
 - Kinh nghiệm: trình soạn mã Cloudflare (VS Code web) treo khi gõ tự động đoạn dài và tự chèn ngoặc → để anh Dũng tự dán mã từ link raw GitHub.
 
-## 9. Kinh nghiệm (tổng kết đến bản 8)
+## 9. Kinh nghiệm (tổng kết đến bản 9)
 - **Cấu trúc mã:** `src/` nhiều tệp (shell.html, courses.js, samples.js, app.js, features.js, v4.js, v5.js, v6.js) → `python3 build.py <phiên bản>` ghép + đóng gói PWA ra gốc repo. Mở rộng bằng cách khai báo lại hàm (khai báo sau thắng) hoặc bọc `var _f=f; f=function(){…}`. Sự kiện qua thuộc tính `data-a/data-c/data-f/data-i` – **không viết onclick nội dòng có chuỗi** (lỗi nháy kép bản 5).
 - **Kiểm thử trước khi đẩy:** jsdom (t.js, t2.js, t4.js trong thư mục làm việc; tiến trình jsdom có thể treo vì timer – đặt timeout), Playwright chụp 390 px, `test_pwa.js` phải ok=true (cần `executablePath` chromium). Xoá ảnh pwa_test_*.png trước khi commit.
 - **Xuất bản:** GitHub Pages phục vụ gốc repo (CNAME golf.phateco.vn, .nojekyll); proxy chặn API Pages → anh tự bật Pages. Artifact claude.ai slug `55bd9a6d-3e40-4347-8752-0b4f0735ea40`, capability `downloads`, `sample{images:true}`.
@@ -247,9 +282,10 @@ Cloudflare Worker (backend/worker.js): giữ khóa Claude, mã truy cập từng
 - **Hai repo:** sửa tính năng ở ptc-golf-caddie/src, rồi `sh tools/sync_from_ptc.sh ../ptc-golf-caddie <phiên bản>` trong smart-caddie. Tệp vN.js mới phải thêm vào SRC của cả hai build.py.
 - **Cuộc trò chuyện dài sẽ bị nén ngữ cảnh** → mỗi lần làm xong cập nhật bàn giao này và nhắc anh chuyển khung chat mới.
 
+- **Bản 9:** Dịch giao diện bằng MutationObserver + từ điển cụm (không sửa mã tiếng Việt gốc) – chữ mới phải thêm vào `brand/en.tsv`; test_v9 ghi chữ còn sót vào `tools/guide/v9_en_leftover.txt`. TEXTAREA vẫn phải dịch placeholder. Header 390 px rất chật: mỗi nút thêm phải đo bằng Playwright (`getBoundingClientRect`). Chromium headless mặc định en-US → test bản Smart phải đặt `locale`.
 - **Bản 8:** `render()` vẽ lại cả trang – với ô nhập liệu phải cập nhật tại chỗ (xem `onChange` trong v8.js). Chuỗi bọc hàm nhiều lớp (aiAsk v4→v7) khó sửa: khi cần đổi tầng trong cùng thì viết lại một lớp duy nhất ở tệp mới. Môi trường của em và máy anh (device_bash) đều **không gọi được \*.workers.dev** → không tự thử Worker thật được; thử bằng máy chủ giả lập trong Playwright (`page.route("**/ask")`). Trong `<label>` có input file ẩn, bấm chữ sẽ mở chọn tệp – đặt `disabled`. Tạo PDF hướng dẫn: HTML → Chromium `page.pdf` (tiếng Việt chuẩn), ảnh màn hình chụp ẩn toast (`#toast{display:none}`).
 
 ## 10. Lời nhắc để dán vào khung chat mới
 ```
-Tiếp tục dự án PHATECO Golf Caddie. Đọc tài liệu bàn giao bản 8 (Project: claude/PHATECO-Golf-Caddie-handover.md; hoặc HANDOVER.md trong repo nguyenducdungvn/ptc-golf-caddie; hoặc thư mục máy D:\Cong-viec\03_Ung-dung\PHATECO Golf Caddie). Mã nguồn ở src/ trong repo, dựng bằng python3 build.py <phiên bản>, app chạy ở golf.phateco.vn (hiện 6.3.0); bản cho khách ngoài ở repo nguyenducdungvn/smart-caddie (caddie.gieomamsuckhoe.com, 1.2.0). Tóm tắt hiện trạng vài dòng, nhắc các câu hỏi mục 8, rồi hỏi tôi làm việc nào tiếp. Xưng tôi là "anh Dũng", gọi người dùng app là "sếp". Không đọc tệp Thong tin github.txt.
+Tiếp tục dự án PHATECO Golf Caddie. Đọc tài liệu bàn giao bản 9 (Project: claude/PHATECO-Golf-Caddie-handover.md; hoặc HANDOVER.md trong repo nguyenducdungvn/ptc-golf-caddie; hoặc thư mục máy D:\Cong-viec\03_Ung-dung\PHATECO Golf Caddie). Mã nguồn ở src/ trong repo, dựng bằng python3 build.py <phiên bản>, app chạy ở golf.phateco.vn (hiện 6.4.0); bản cho khách ngoài ở repo nguyenducdungvn/smart-caddie (caddie.gieomamsuckhoe.com, 1.3.0). Tóm tắt hiện trạng vài dòng, nhắc các câu hỏi mục 8, rồi hỏi tôi làm việc nào tiếp. Xưng tôi là "anh Dũng", gọi người dùng app là "sếp". Không đọc tệp Thong tin github.txt.
 ```
