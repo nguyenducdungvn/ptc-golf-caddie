@@ -231,6 +231,8 @@
 - **Smart, khóa riêng:** gọi thẳng Claude cũng có công cụ tìm web + `pause_turn`; lớp "trả lời tiếng Anh" chuyển ra ngoài cùng (trước đây đường khóa riêng bỏ qua). Từ điển en.tsv thêm chữ v10.
 - Kiểm thử: `tools/guide/test_v10.py` (PHATECO 12/12, Smart 13/13), test_v8/test_v9 vẫn đạt.
 
+**Dán Worker bằng trình duyệt (04/12):** em đã vào được dashboard Cloudflare (đã đăng nhập nddzungx@gmail.com, thấy 2 Worker) nhưng kết nối tới trình duyệt trên máy anh bị rớt khi mở trình soạn mã → chưa dán được; đã gửi anh hướng dẫn từng bước. Lần sau: nếu tự làm, mở trang Edit code, lấy mã từ link raw GitHub bằng fetch trong trang rồi dán qua clipboard; ACCESS_CODES là Secret – không xem lại được giá trị, anh phải giữ bản danh sách mã riêng.
+
 **Anh Dũng cần làm thêm:** bật **Web search** trên Claude Console (Settings → Privacy) – nếu không, nút "Tìm trên mạng" báo lỗi; dán Worker mới (đã gồm cả phần bản 9).
 
 ## 4. Lỗi tìm thấy ở demo cũ (golf-demo.html)
