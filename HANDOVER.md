@@ -231,7 +231,9 @@
 - **Smart, khóa riêng:** gọi thẳng Claude cũng có công cụ tìm web + `pause_turn`; lớp "trả lời tiếng Anh" chuyển ra ngoài cùng (trước đây đường khóa riêng bỏ qua). Từ điển en.tsv thêm chữ v10.
 - Kiểm thử: `tools/guide/test_v10.py` (PHATECO 12/12, Smart 13/13), test_v8/test_v9 vẫn đạt.
 
-**Dán Worker bằng trình duyệt (04/12):** em đã vào được dashboard Cloudflare (đã đăng nhập nddzungx@gmail.com, thấy 2 Worker) nhưng kết nối tới trình duyệt trên máy anh bị rớt khi mở trình soạn mã → chưa dán được; đã gửi anh hướng dẫn từng bước. Lần sau: nếu tự làm, mở trang Edit code, lấy mã từ link raw GitHub bằng fetch trong trang rồi dán qua clipboard; ACCESS_CODES là Secret – không xem lại được giá trị, anh phải giữ bản danh sách mã riêng.
+**ĐÃ DÁN WORKER (04/12, chiều):** cả `ptc-golf-ai` và `smart-caddie-ai` đã chạy mã mới (kiểm: `/` → not_found, `/renew` mã giả → bad_code; biến/KV giữ nguyên). Cách làm được: trình soạn Cloudflare không nhận dán từ clipboard và API `/workers/scripts/.../content` bị chặn 403 từ trang; dùng đúng lệnh của nút Deploy: `window.fetch(PUT /api/v4/accounts/<id>/workers/services/<tên>/environments/production?include_subdomain_availability=true)` với FormData `worker.js` + `metadata` (compatibility_date, observability, bindings dạng `{name,type:"inherit"}` cho secret + kv_namespace có namespace_id, main_module). `smart-caddie-ai` vẫn **chưa có ADMIN_CODE** (/stats chưa dùng được). Claude Console chưa đăng nhập trong trình duyệt của app → bật Web search còn chờ anh Dũng.
+
+**Ghi chú cũ:** em đã vào được dashboard Cloudflare (đã đăng nhập nddzungx@gmail.com, thấy 2 Worker) nhưng kết nối tới trình duyệt trên máy anh bị rớt khi mở trình soạn mã → chưa dán được; đã gửi anh hướng dẫn từng bước. Lần sau: nếu tự làm, mở trang Edit code, lấy mã từ link raw GitHub bằng fetch trong trang rồi dán qua clipboard; ACCESS_CODES là Secret – không xem lại được giá trị, anh phải giữ bản danh sách mã riêng.
 
 **Anh Dũng cần làm thêm:** bật **Web search** trên Claude Console (Settings → Privacy) – nếu không, nút "Tìm trên mạng" báo lỗi; dán Worker mới (đã gồm cả phần bản 9).
 
