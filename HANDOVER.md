@@ -44,8 +44,8 @@
 - **Trận sắp tới:** ô tìm tên người chơi cùng (lọc ngay trong danh sách).
 - **Bạn chơi:** tab theo nhóm + "Tất cả", biểu đồ điểm TB (sếp vs từng bạn), bảng trận chung / thắng / thua / hoà / chênh TB (gross, từ các trận đã lưu có cả hai người); xoá nhóm tự tạo.
 - **Chế độ tập trung** (nút 🎯 ở đầu trang): ẩn thanh điều hướng, biểu đồ, dữ liệu mẫu, tư vấn lỗ kế tiếp và nút hỏi AI; chỉ còn ghi điểm + tư vấn lỗ hiện tại. Tự bật khi bắt đầu trận, tự tắt sau giờ tee + 4 giờ 30 phút (`EST_MIN=270`) hoặc khi kết thúc trận; sếp tắt được bất cứ lúc nào.
-- **Đánh giá sau trận & mời ủng hộ:** bấm "Kết thúc & lưu" → 2 câu hỏi (trận đấu; PHATECO Caddie phục vụ) 4 mức + góp ý, kèm nhắc cảm ơn caddy thật. Chỉ khi chọn "Rất hài lòng" (mức cao nhất) mới hiện lời mời "mời Dũng một ly cà phê" – tối đa 1 lần/14 ngày, tắt được trong cài đặt. Mức 50.000 / 100.000 / 200.000 / tuỳ sếp → **mã VietQR động có sẵn số tiền** (tạo ngay trong máy theo chuẩn EMVCo, thư viện qrcode-generator 1.4.4 MIT nhúng sẵn), nút mở app ngân hàng (deeplink dl.vietqr.io: BIDV, VietinBank, MB, ACB, OCB), sao chép STK; nút "Cảm ơn em, để khi khác nhé". Ứng dụng KHÔNG xác minh được đã chuyển tiền – nút "đã nhận tấm lòng" chỉ để cảm ơn. Đánh giá lưu ở `S.feedback`, xem tại Sao lưu → Đánh giá & góp ý.
-- Tài khoản nhận: BIDV 3210256468 – Nguyễn Đức Dũng (giải mã từ ảnh `About/QR N.D.Dung BIDV.jpg` bằng OpenCV, chạy offline). Tên hiển thị "Nguyễn Đức Dũng" lấy theo tên tệp – cần anh Dũng xác nhận.
+- **Đánh giá sau trận & mời ủng hộ:** bấm "Kết thúc & lưu" → 2 câu hỏi (trận đấu; PHATECO Caddie phục vụ) 4 mức + góp ý, kèm nhắc cảm ơn caddy thật. Chỉ khi chọn "Rất hài lòng" (mức cao nhất) mới hiện lời mời "mời Dũng một ly cà phê" – tối đa 1 lần/14 ngày, tắt được trong cài đặt. Mức 50.000 / 100.000 / 200.000 / tuỳ sếp → **mã VietQR động có sẵn số tiền** (tạo ngay trong máy theo chuẩn EMVCo, thư viện qrcode-generator 1.4.4 MIT nhúng sẵn), nút mở app ngân hàng (deeplink dl.vietqr.io: SHB, VietinBank, MB, ACB, OCB), sao chép STK; nút "Cảm ơn em, để khi khác nhé". Ứng dụng KHÔNG xác minh được đã chuyển tiền – nút "đã nhận tấm lòng" chỉ để cảm ơn. Đánh giá lưu ở `S.feedback`, xem tại Sao lưu → Đánh giá & góp ý.
+- Tài khoản nhận: SHB 0983041223 – Nguyễn Đức Dũng (mã VietQR tĩnh do SHB cấp, đối chiếu ngày 09/12/2026; trước đây là BIDV). Tên hiển thị "Nguyễn Đức Dũng" lấy theo tên tệp – cần anh Dũng xác nhận.
 - **OCR bảng điểm cũ chạy offline trên máy anh Dũng:** `Tools/ocr_bang_diem.py` (Tesseract 4.1.1 vie+eng + OpenCV; dữ liệu `vie.traineddata` tải từ GitHub tessdata_best về `~/tess` trong máy ảo Cowork), `Tools/nhan_dien_san.py` (đoán sân bằng cách so dãy yard in sẵn + từ khoá), kết quả: `Bang diem cu/Bang-diem-cu-OCR.md`, bộ nhớ đệm `Tools/ocr_cache.json`. Chạy nhiều lượt vì mỗi lệnh tối đa ~3 phút: `OCR_BUDGET=140 python3 Tools/ocr_bang_diem.py "Bang diem cu" "Bang diem cu/Bang-diem-cu-OCR.md" ~/tess`.
 - Kết quả OCR: chữ in đọc tốt, **chữ/số viết tay không đọc được** (Tesseract không hợp chữ viết tay). Đã nhận ra sân của 16/20 ảnh: Vân Trì (5), Vũ Yên Đầm lầy (3, khớp 18/18 yard → xác nhận dữ liệu), Vũ Yên Hồ (2), Đồi Rồng (4), **Silk Path Đông Triều (2 ảnh – sân không nằm trong danh sách 7 sân)**; 4 ảnh chưa rõ (031026a, 041026, 221125a, "Bang diem golt").
 - **Sửa dữ liệu Vân Trì theo bảng điểm in:** lỗ 9 = 509 yd, lỗ 15 = 318 yd (GolfPass ghi 506/303); tổng 6.032 yd khớp tee Regular.
@@ -279,7 +279,7 @@ Cloudflare Worker (backend/worker.js): giữ khóa Claude, mã truy cập từng
 - Sân ưu tiên lấy scorecard: **Hồ Tràm** (The Bluffs, có thể cả Hồ Tràm Strip), **Vũng Tàu** (Paradise), các sân **Đà Nẵng và Hội An** (chưa có trong COURSES – cần tra).
 
 **Còn hỏi**
-1. Tên chủ tài khoản BIDV hiển thị đúng “Nguyễn Đức Dũng”?
+1. Tên chủ tài khoản SHB hiển thị đúng “Nguyễn Đức Dũng”?
 2. Đà Nẵng/Hội An cụ thể là sân nào (BRG Đà Nẵng, Montgomerie Links, Ba Na Hills, Hoiana Shores…)?
 
 **Hạ tầng Cloudflare (tài khoản nddzungx@gmail.com)**
