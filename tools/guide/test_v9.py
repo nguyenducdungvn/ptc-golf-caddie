@@ -1,8 +1,8 @@
 # Kiểm thử v9: python3 tools/guide/test_v9.py <thư mục gốc repo> <ptc|smart> [cổng]
-# - điều kiện hiện lời mời ủng hộ (Caddie Rất hài lòng + trận ≥ Hài lòng)
+# - điều kiện hiện lời mời chia sẻ (Caddie Rất hài lòng + trận ≥ Hài lòng)
 # - mã hết hạn → thẻ cảnh báo, nút Xin gia hạn (email/SMS/Zalo), gọi /renew
 # - quét mọi màn hình, mở các form, không lỗi JS
-# - Smart: tiếng Anh (liệt kê chữ tiếng Việt còn sót), tip PayPal, khóa Claude API riêng (gọi thẳng, không nằm trong sao lưu)
+# - Smart: tiếng Anh (liệt kê chữ tiếng Việt còn sót), khóa Claude API riêng (gọi thẳng, không nằm trong sao lưu)
 import json, sys, threading, http.server, functools, os, re
 from playwright.sync_api import sync_playwright
 ROOT, KIND = sys.argv[1], sys.argv[2]; PORT = int(sys.argv[3]) if len(sys.argv) > 3 else 8790
@@ -58,20 +58,16 @@ with sync_playwright() as p:
         pg.route("**/ask", worker); pg.route("**/renew", worker); pg.route("https://api.anthropic.com/**", anthropic)
         pg.goto("http://127.0.0.1:%d/index.html" % PORT); pg.wait_for_timeout(700); L = "[%s %s] " % (KIND, loc)
         EN = loc.startswith("en")
-        # ---- điều kiện lời mời ủng hộ ----
+        # ---- điều kiện lời mời chia sẻ ----
         pg.evaluate("me().tipOn='1';me().tipLv='4';save()")
-        tipword = ("PayPal" if EN else "ly cà phê")
-        ok(tipword in rate(pg, 3, 4), L + "trận Hài lòng + Caddie Rất hài lòng → hiện tip")
-        ok(tipword not in rate(pg, 2, 4), L + "trận Tạm ổn + Caddie Rất hài lòng → không tip")
-        ok(tipword not in rate(pg, 4, 3), L + "trận Tuyệt vời + Caddie Hài lòng → không tip (mặc định)")
-        pg.evaluate("me().tipLv='3';save()"); ok(tipword in rate(pg, 1, 3), L + "cài đặt 'Caddie từ Hài lòng' → hiện tip")
+        tipword = ("Share with a friend" if EN else "Chia sẻ cho bạn")
+        ok(tipword in rate(pg, 3, 4), L + "trận Hài lòng + Caddie Rất hài lòng → hiện lời mời")
+        ok(tipword not in rate(pg, 2, 4), L + "trận Tạm ổn + Caddie Rất hài lòng → không mời")
+        ok(tipword not in rate(pg, 4, 3), L + "trận Tuyệt vời + Caddie Hài lòng → không mời (mặc định)")
+        pg.evaluate("me().tipLv='3';save()"); ok(tipword in rate(pg, 1, 3), L + "cài đặt 'Caddie từ Hài lòng' → hiện lời mời")
         pg.evaluate("me().tipLv='4';me().tipOn='0';save()"); ok(tipword not in rate(pg, 4, 4), L + "tắt lời mời → không hiện"); pg.evaluate("me().tipOn='1';save()")
-        if EN:
-            rate(pg, 4, 4); pg.click('[data-a=ppAmt][data-x="5"]'); href = pg.get_attribute("a[href*=paypal]", "href") or ""
-            ok("business=ndd.phateco%40gmail.com" in href and "amount=5.00" in href, L + "link PayPal: " + href[:110])
-            pg.click("[data-a=ppDone]"); ok(pg.evaluate("S.feedback[S.feedback.length-1].cur") == "USD", L + "lưu tip USD")
-            rate(pg, 4, 4); pg.click("[data-a=vnTip]"); ok("VietQR" in pg.inner_text("#modal") or "QR" in pg.inner_text("#modal") or "50.000" in pg.inner_text("#modal"), L + "chuyển sang VietQR")
-            pg.screenshot(path=T + "/v9_%s_tip_vn.png" % KIND)
+        rate(pg, 4, 4); ok(pg.locator("[data-a=shareApp]").count() == 1 and pg.locator("[data-a=copyApp]").count() == 1, L + "có nút chia sẻ và chép liên kết")
+        ok(not re.search("cà phê|coffee|PayPal|VietQR", pg.inner_text("#modal")), L + "không còn mời cà phê")
         pg.evaluate("closeSheet()")
         # ---- mã hết hạn / sắp hết hạn / gia hạn ----
         pg.evaluate("S.ai={code:'MA_THU_1234'};save();UI.tab='more';UI.sub.more='prof';render()")

@@ -38,14 +38,13 @@
 
 ## 3b. Cập nhật bản 3 (02/12/2026, chiều)
 **Đã làm**
-- **Cài đặt người dùng** (Mục khác → Cài đặt người dùng): tên, năm sinh (dương lịch), "sinh trước Tết âm lịch?", HDC hiện tại, mục tiêu, tee, bật/tắt lời mời ủng hộ, ảnh.
+- **Cài đặt người dùng** (Mục khác → Cài đặt người dùng): tên, năm sinh (dương lịch), "sinh trước Tết âm lịch?", HDC hiện tại, mục tiêu, tee, bật/tắt lời mời chia sẻ, ảnh.
 - **Màu ứng dụng + logo theo mệnh** (ngũ hành nạp âm, quan niệm dân gian – chỉ tham khảo). Hàm `menh(year,beforeTet)` dùng bảng 30 nạp âm; `THEME` 5 hành; `applyTheme()` đổi biến CSS `--b/--b2/--r` và vẽ lại logo. Mặc định tuổi 1969 (Kỷ Dậu – Đại Trạch Thổ – mệnh Thổ). Các sếp: 1969 Thổ · 1975 Ất Mão – Đại Khê Thủy (Thủy) · 1976 Bính Thìn – Sa Trung Thổ · 1977 Đinh Tỵ – Sa Trung Thổ. Tệp logo 5 màu: `Logo/logo-{tho,thuy,kim,moc,hoa}.svg/png`.
 - **Xưng hô "sếp"** thay "anh" trong toàn ứng dụng; các nút "Hỏi Claude" → **"Hỏi PHATECO Caddie"**.
 - **Trận sắp tới:** ô tìm tên người chơi cùng (lọc ngay trong danh sách).
 - **Bạn chơi:** tab theo nhóm + "Tất cả", biểu đồ điểm TB (sếp vs từng bạn), bảng trận chung / thắng / thua / hoà / chênh TB (gross, từ các trận đã lưu có cả hai người); xoá nhóm tự tạo.
 - **Chế độ tập trung** (nút 🎯 ở đầu trang): ẩn thanh điều hướng, biểu đồ, dữ liệu mẫu, tư vấn lỗ kế tiếp và nút hỏi AI; chỉ còn ghi điểm + tư vấn lỗ hiện tại. Tự bật khi bắt đầu trận, tự tắt sau giờ tee + 4 giờ 30 phút (`EST_MIN=270`) hoặc khi kết thúc trận; sếp tắt được bất cứ lúc nào.
-- **Đánh giá sau trận & mời ủng hộ:** bấm "Kết thúc & lưu" → 2 câu hỏi (trận đấu; PHATECO Caddie phục vụ) 4 mức + góp ý, kèm nhắc cảm ơn caddy thật. Chỉ khi chọn "Rất hài lòng" (mức cao nhất) mới hiện lời mời "mời Dũng một ly cà phê" – tối đa 1 lần/14 ngày, tắt được trong cài đặt. Mức 50.000 / 100.000 / 200.000 / tuỳ sếp → **mã VietQR động có sẵn số tiền** (tạo ngay trong máy theo chuẩn EMVCo, thư viện qrcode-generator 1.4.4 MIT nhúng sẵn), nút mở app ngân hàng (deeplink dl.vietqr.io: SHB, VietinBank, MB, ACB, OCB), sao chép STK; nút "Cảm ơn em, để khi khác nhé". Ứng dụng KHÔNG xác minh được đã chuyển tiền – nút "đã nhận tấm lòng" chỉ để cảm ơn. Đánh giá lưu ở `S.feedback`, xem tại Sao lưu → Đánh giá & góp ý.
-- Tài khoản nhận: SHB 0983041223 – Nguyễn Đức Dũng (mã VietQR tĩnh do SHB cấp, đối chiếu ngày 09/12/2026; trước đây là BIDV). Tên hiển thị "Nguyễn Đức Dũng" lấy theo tên tệp – cần anh Dũng xác nhận.
+- **Đánh giá sau trận & mời chia sẻ:** bấm "Kết thúc & lưu" → 2 câu hỏi (trận đấu; PHATECO Caddie phục vụ) 4 mức + góp ý, kèm nhắc cảm ơn caddy thật. Khi sếp hài lòng thì hiện lời mời **chia sẻ ứng dụng cho một người bạn chơi golf quan tâm** (nút Chia sẻ, nút Sao chép liên kết), tắt được trong cài đặt. Từ 22/12/2026 không mời cà phê, không để số tài khoản, mã QR hay PayPal. Đánh giá lưu ở `S.feedback`, xem tại Sao lưu → Đánh giá & góp ý.
 - **OCR bảng điểm cũ chạy offline trên máy anh Dũng:** `Tools/ocr_bang_diem.py` (Tesseract 4.1.1 vie+eng + OpenCV; dữ liệu `vie.traineddata` tải từ GitHub tessdata_best về `~/tess` trong máy ảo Cowork), `Tools/nhan_dien_san.py` (đoán sân bằng cách so dãy yard in sẵn + từ khoá), kết quả: `Bang diem cu/Bang-diem-cu-OCR.md`, bộ nhớ đệm `Tools/ocr_cache.json`. Chạy nhiều lượt vì mỗi lệnh tối đa ~3 phút: `OCR_BUDGET=140 python3 Tools/ocr_bang_diem.py "Bang diem cu" "Bang diem cu/Bang-diem-cu-OCR.md" ~/tess`.
 - Kết quả OCR: chữ in đọc tốt, **chữ/số viết tay không đọc được** (Tesseract không hợp chữ viết tay). Đã nhận ra sân của 16/20 ảnh: Vân Trì (5), Vũ Yên Đầm lầy (3, khớp 18/18 yard → xác nhận dữ liệu), Vũ Yên Hồ (2), Đồi Rồng (4), **Silk Path Đông Triều (2 ảnh – sân không nằm trong danh sách 7 sân)**; 4 ảnh chưa rõ (031026a, 041026, 221125a, "Bang diem golt").
 - **Sửa dữ liệu Vân Trì theo bảng điểm in:** lỗ 9 = 509 yd, lỗ 15 = 318 yd (GolfPass ghi 506/303); tổng 6.032 yd khớp tee Regular.
@@ -53,9 +52,7 @@
 **Tồn tại**
 - Điểm từng lỗ và tên người chơi viết tay trên 20 ảnh chưa số hoá. Phương án: (a) anh Dũng nhập tay theo ảnh; (b) đính kèm ảnh vào chat để trợ lý đọc; (c) dùng nút "PHATECO Caddie đọc ảnh" trong ứng dụng (cần mạng, gửi ảnh cho Claude). Cả (b) và (c) không còn là offline.
 - Silk Path Đông Triều chưa có trong `COURSES` (chưa tra dữ liệu thật).
-- Deeplink ngân hàng chỉ dùng 5 mã app đã thấy trong tài liệu VietQR; Vietcombank/Techcombank chưa kiểm chứng mã app nên chưa đưa vào. Deeplink cần thử trên điện thoại thật.
 - Màu theo mệnh: tính theo năm âm lịch; ai sinh tháng 1–2 dương lịch phải chọn đúng "sinh trước Tết".
-- Lưu ý đạo đức: lời mời ủng hộ do nhân viên gửi tới lãnh đạo qua ứng dụng công ty – nên hỏi ý kiến lãnh đạo/quy định nội bộ trước khi bật cho tất cả; hiện đã giới hạn tần suất và có nút tắt.
 
 **Kinh nghiệm**
 - `classList.toggle(name, undefined)` sẽ đảo trạng thái – luôn ép kiểu boolean (`!!`).
@@ -67,7 +64,6 @@
 **Đã làm**
 - **Mỗi điện thoại = 1 hồ sơ** (mỗi sếp một máy): bỏ danh sách hồ sơ, bỏ thêm/xoá hồ sơ.
 - **Mệnh chạy ngầm:** không hiển thị mệnh/màu hợp/ghi chú màu ở bất kỳ đâu; app tự tính mệnh từ năm sinh (mọi năm, theo bảng nạp âm) và đổi màu + logo trong app. Biểu tượng trên màn hình chính (manifest) cố định màu Thổ – không đổi theo người được.
-- **Xưng hô trong lời mời ủng hộ** (anh Dũng sinh 1977, hằng số `DUNG_YEAR`): sếp sinh trước 1977 → "em Dũng"; cùng 1977 → tên có "Hưởng/Huong" → "ông Dũng", còn lại "bạn Dũng"; sinh sau 1977 → "anh Dũng". Hàm `dungCall()` trong `src/v4.js`.
 - Tiêu đề phụ: "Caddy riêng của sếp".
 - **Túi gậy:** chọn hãng (Honma, Titleist, Callaway, TaylorMade, Ping, Mizuno, Srixon, Cleveland, XXIO, Yamaha, PXG, Cobra, Bridgestone, Wilson, Majesty, Epon, Ben Hogan, Odyssey, Scotty Cameron, Khác) + mẫu cho từng gậy, đặt nhanh một hãng cho cả bộ, **chụp ảnh để AI nhận diện** (cần kết nối AI; gậy chưa chắc được đánh dấu).
 - **Sân:** khi chọn sân hiện biểu đồ điểm của sếp ở sân đó (số trận, TB, tốt nhất, đường phong độ) + biểu đồ 18 lỗ (gậy trên par TB, đỏ = hay mất gậy); ghi chú từng lỗ như cũ.
@@ -96,7 +92,7 @@
 - **Dữ liệu mẫu = 18 trận thật** (`src/samples.js`). Trước khi nhận, ứng dụng xem từ góc của người xuất hiện nhiều nhất (Tùng). Thẻ “Sếp có trong các bảng điểm mẫu không?” ở Tổng quan → chọn tên → xác nhận → các trận có tên đó thành dữ liệu thật của sếp, người khác vào nhóm “Bạn chơi”, trận không có sếp bị xoá; HDC hồ sơ = HDC gần nhất trên phiếu. Có nút “Tôi không có trong danh sách”.
 - **Trận chưa đủ 18 lỗ:** điểm chỉ tính lỗ đã chơi; biểu đồ phong độ chỉ dùng trận đủ 18 lỗ; thống kê theo sân/thời gian quy về 18 lỗ; đối đầu so trên các lỗ cả hai cùng chơi.
 - **HDC ước tính** (WHS giản lược: score differential với CR/Slope tee Trắng, giới hạn net double bogey, bảng số trận 3–20) hiện trên Tổng quan – chỉ tham khảo.
-- **Lời mời ủng hộ:** nguyên nhân “trận mới không hiện” là giới hạn 1 lần/14 ngày. Nay mặc định **mỗi trận** khi sếp chọn “Rất hài lòng”; cài đặt cho chọn Mỗi trận / 14 ngày / Không hiện.
+- **Lời mời chia sẻ:** nguyên nhân “trận mới không hiện” là giới hạn 1 lần/14 ngày. Nay mặc định **mỗi trận** khi sếp chọn “Rất hài lòng”; cài đặt cho chọn Mỗi trận / 14 ngày / Không hiện.
 - **Chọn người chơi cùng** (màn Bắt đầu trận và form Trận sắp tới): mỗi tên hiện luôn “x trận · thắng – thua – hoà”.
 - **So sánh bạn chơi:** tab nhóm có nút **+** (thêm người ngay trong tab, hoặc chuyển người có sẵn vào nhóm) và **×** (xoá nhóm, trừ Bạn thân/Khách hàng thân); nút “+ Nhóm”; **biểu đồ đường 12 tháng gần nhất** (gậy trên par quy về 18 lỗ, sếp + tối đa 5 bạn); bảng trận/thắng/thua/hoà/chênh.
 - **Chính tả:** thống nhất dùng **“caddie”** (R&A và USGA dùng “caddie” trong Luật Golf) – sửa toàn bộ giao diện và mã.
@@ -115,7 +111,7 @@
 ## 3e. Cập nhật bản 6 (03/12/2026) – phiên bản 6.0.1
 **Đã làm**
 - **Sửa lỗi ô "+ Thêm" người chơi cùng hiện chữ mã JS** (nháy kép lồng trong onclick). Nay là ô nhập + nút `data-a="formAddName"`, có gợi ý tên (datalist `#dlNames`).
-- **Lời mời ủng hộ:** thêm lựa chọn mức hiện: "Hài lòng trở lên" / "Chỉ khi Rất hài lòng" (`me().tipLv` 3/4, mặc định 4), bên cạnh tần suất Mỗi trận / 14 ngày / Không hiện.
+- **Lời mời chia sẻ:** thêm lựa chọn mức hiện: "Hài lòng trở lên" / "Chỉ khi Rất hài lòng" (`me().tipLv` 3/4, mặc định 4), bên cạnh tần suất Mỗi trận / 14 ngày / Không hiện.
 - **Câu "do … phát triển":** sếp hơn tuổi anh Dũng (1977) → "em Dũng"; kém tuổi → "anh Dũng"; bằng tuổi → "Dũng" (`devCall()`). Nút cảm ơn vẫn theo xưng hô cũ (bạn/ông Dũng khi bằng tuổi).
 - **Tên:** Ngư = A Ngư = Ngữ (gộp "Ngư"); T.Anh và Văn Anh là hai người khác nhau.
 - **Đọc ảnh bảng điểm làm lại:** sau khi đọc hiện **bảng xác nhận**: bấm ô bất kỳ để sửa; tên người chơi có gợi ý "Có phải: …" (khớp không dấu + khoảng cách Levenshtein) hoặc đánh dấu tên mới; ô điểm chưa rõ **tô cam**; bấm "✅ Xác nhận & lưu" (còn ô cam thì phải bấm lần 2). **Nếu chọn trận đã lên kế hoạch** thì tên, sân, ngày điền sẵn, AI chỉ đọc điểm; lưu xong trận đó rời danh sách sắp tới; người mới tự vào danh sách bạn chơi.
@@ -145,7 +141,6 @@
 **Tồn tại / anh Dũng cần làm**
 - GitHub Pages cho smart-caddie: Settings → Pages → Deploy from branch `main` / root → Custom domain `caddie.gieomamsuckhoe.com` → Enforce HTTPS (API Pages bị proxy chặn).
 - Cloudflare (nddzungx@gmail.com): DNS `CNAME caddie → nguyenducdungvn.github.io` (DNS only); Worker `ptc-golf-ai` và `smart-caddie-ai`; tự nhập Secret `ANTHROPIC_API_KEY`, `ACCESS_CODES`.
-- Lời mời ủng hộ còn bật trong Smart Caddie – cần quyết định giữ hay bỏ với khách ngoài.
 
 
 **Bổ sung bản 7 (6.2.0 / Smart 1.1.0)**
@@ -187,10 +182,10 @@
 4. Nếu chữ viết tay vẫn đọc kém: đặt `MODEL_VISION = claude-opus-5-5` (đắt hơn) và theo dõi chi phí.
 
 ## 3h. Cập nhật bản 9 (04/12/2026) – PHATECO 6.4.0 + Smart Personal Caddie 1.3.0
-**Yêu cầu anh Dũng:** so sánh với vHandicap; ô tip chỉ hiện khi rất hài lòng với caddie (trận từ hài lòng trở lên); bản ngoài thêm tiếng Anh + chuyển đổi, tip PayPal (ndd.phateco@gmail.com), khách tự nhập khóa API, nút xin gia hạn mã; rà soát và đẩy cả hai bản.
+**Yêu cầu anh Dũng:** so sánh với vHandicap; ô tip chỉ hiện khi rất hài lòng với caddie (trận từ hài lòng trở lên); bản ngoài thêm tiếng Anh + chuyển đổi, khách tự nhập khóa API, nút xin gia hạn mã; rà soát và đẩy cả hai bản.
 
 **Đã làm – mã chung `src/v9.js` (thêm `/*V9*/` vào shell.html và SRC của cả hai build.py)**
-- **Điều kiện lời mời ủng hộ (mặc định):** câu 2 (PHATECO/Smart Caddie phục vụ) = *Rất hài lòng* **và** câu 1 (trận đấu) ≥ *Hài lòng*. Nhãn câu 1 đổi: Chưa như ý / Tạm ổn / **Hài lòng** / Tuyệt vời. Cài đặt `tipLv`: "4" = mặc định trên; "3" = Caddie từ Hài lòng trở lên. Tần suất `tipOn` 1/14/0 như cũ. Hàm `tipOk(R)`.
+- **Điều kiện lời mời chia sẻ (mặc định):** câu 2 (PHATECO/Smart Caddie phục vụ) = *Rất hài lòng* **và** câu 1 (trận đấu) ≥ *Hài lòng*. Nhãn câu 1 đổi: Chưa như ý / Tạm ổn / **Hài lòng** / Tuyệt vời. Cài đặt `tipLv`: "4" = mặc định trên; "3" = Caddie từ Hài lòng trở lên. Tần suất `tipOn` 1/14/0 như cũ. Hàm `tipOk(R)`.
 - **Hạn dùng mã kết nối:** Worker trả `who`/`until` (và lỗi `expired`); app lưu `S.ai.until/who/expired`. Còn ≤7 ngày hoặc hết hạn → thẻ ở Tổng quan + trong Kết nối AI; nút **📩 Xin gia hạn** mở bảng gửi email (PHATECO: nddung@phateco.com, Smart: ndd.phateco@gmail.com), SMS, Zalo (sao chép rồi mở zalo.me/0983041223), đồng thời gọi `POST /renew`. Nội dung có tên mã, hạn cũ, 4 ký tự cuối mã, mã máy – không gửi cả mã.
 - **HDC ước tính** dùng rating/slope của **đúng tee đã đánh** (trước luôn dùng tee Trắng). Thêm rating/slope tee Xanh theo vHandicap (`VHC_BLUE`): Ruby Tree 71.6/134, Dragon B+C 72.1/134, Vinpearl Marsh 73.9/141; Vân Trì 72/143 và Silk Path 73.9/147 khớp dữ liệu cũ.
 - Lịch sử đánh giá hiện tip theo đơn vị (đ hoặc $).
@@ -199,7 +194,6 @@
 
 **Smart Caddie riêng (`brand/v9s.js`, `brand/i18n.js`, `brand/en.tsv`)**
 - **Tiếng Anh + chuyển đổi:** nút EN/VI ở đầu trang và thẻ "Ngôn ngữ / Language" ở Mục khác; lưu `smart-caddie-lang`; mặc định theo ngôn ngữ máy (vi → Tiếng Việt, khác → English). Dịch bằng từ điển ~1.000 cụm (`brand/en.tsv`, thay cụm dài trước, không cắt giữa từ, chỉ dịch chữ hiển thị/placeholder/title – không đổi dữ liệu người dùng). Chèn SAU bước đổi "sếp→bạn" trong build.py. Câu hỏi AI kèm yêu cầu trả lời tiếng Anh + Worker nhận `lang`.
-- **Tip PayPal (chỉ khi tiếng Anh):** $3 / $5 / $10 / tự nhập ($1–500) → nút "Pay with PayPal" (link `cgi-bin/webscr?cmd=_xclick&business=ndd.phateco@gmail.com&currency_code=USD`), "Copy PayPal email", vẫn có lựa chọn VietQR. Lưu tip với `cur:"USD"`.
 - **Khóa Claude API riêng của khách:** Cài đặt → Cách kết nối AI → "Khóa Claude API của tôi": ô khóa (localStorage `smart-caddie-own-key`, **không** nằm trong `S` nên không vào tệp sao lưu), chọn model (Sonnet/Opus/Haiku 5.5), gọi thẳng `api.anthropic.com` với `anthropic-dangerous-direct-browser-access: true`, báo lỗi khóa sai/hết tiền, nút xoá khóa. Có cảnh báo đặt hạn mức chi tiêu.
 - Đầu trang hẹp: tiêu đề xuống dòng, nút EN/VI gọn (đo 360/390 px không tràn).
 
@@ -214,8 +208,7 @@
 
 **Tồn tại / anh Dũng cần làm**
 1. Dán lại `backend/worker.js` vào **ptc-golf-ai** và **smart-caddie-ai** (để có hạn dùng + `/renew` + tiếng Anh). Muốn đặt hạn: thêm `:YYYY-MM-DD` sau mã trong `ACCESS_CODES`.
-2. Kiểm tra **ndd.phateco@gmail.com là email đăng ký PayPal** và tài khoản nhận được tiền (tài khoản PayPal Việt Nam có thể bị giới hạn nhận thanh toán) – bấm thử "Pay with PayPal" $1 từ tài khoản khác. Em chưa thử được thanh toán thật.
-3. Khách dùng khóa riêng: chưa thử với khóa thật (môi trường của em không gọi được api.anthropic.com).
+2. Khách dùng khóa riêng: chưa thử với khóa thật (môi trường của em không gọi được api.anthropic.com).
 4. ~~Sân Sono Felice~~ – đã thêm ở bản 10 (dữ liệu web, cần bảng điểm in để xác nhận).
 5. Sếp Tùng đánh tee **Xanh** trên vHandicap → nên đặt Tee hay đánh = Xanh trong Cài đặt để HDC ước tính sát vHandicap.
 6. Bản dịch tiếng Anh là dịch theo cụm – câu ghép số + chữ đôi chỗ chưa tự nhiên (vd "1 rounds"); sửa trong `brand/en.tsv` rồi build lại.
@@ -271,7 +264,7 @@ Cloudflare Worker (backend/worker.js): giữ khóa Claude, mã truy cập từng
 
 ## 8. Quyết định đã chốt (03/12/2026) và câu hỏi còn lại
 **Đã chốt**
-- Mời ủng hộ: Smart Caddie (khách ngoài) giữ giống PHATECO. Bản PHATECO: anh Dũng **chưa hỏi ý lãnh đạo** – giữ nguyên vì sếp tự tắt được (Cài đặt → “Không hiện”).
+- Mời chia sẻ cho một người bạn quan tâm: cả hai bản giống nhau (22/12/2026, thay lời mời cà phê).
 - Người dùng PHATECO: 4 sếp (Ngư 1969, Tùng 1975, T. Anh 1976, Hưởng 1977); có thêm sẽ báo.
 - Claude API: anh Dũng giữ, ngân sách dự kiến ≤ 50 USD/tháng → đặt Limits trên Claude Console ở mức này.
 - PHATECO dùng Google Workspace @phateco.com → giai đoạn đăng nhập/Google Sheet dùng Workspace.
