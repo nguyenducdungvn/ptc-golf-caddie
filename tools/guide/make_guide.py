@@ -44,7 +44,7 @@ body = f"""
 {claim}
 
 {sec("3. Cài đặt người dùng &amp; ảnh đại diện", f'''
-<p><b>Mục khác → Cài đặt người dùng → ✏️ Sửa thông tin</b>: tên hiển thị, năm sinh, HDC hiện tại, mục tiêu điểm/trận, tee hay đánh, lời mời ủng hộ.</p>
+<p><b>Mục khác → Cài đặt người dùng → ✏️ Sửa thông tin</b>: tên hiển thị, năm sinh, HDC hiện tại, mục tiêu điểm/trận, tee hay đánh, lời mời chia sẻ.</p>
 <h3>Đặt ảnh đại diện</h3><ol><li>Bấm <b>📷 Chọn / chụp ảnh</b> → chụp mới hoặc chọn ảnh có sẵn.</li>
 <li>Khung tròn hiện ra: <b>kéo ảnh</b> để khuôn mặt nằm giữa vòng tròn; kéo thanh <b>Phóng to</b> hoặc dùng 2 ngón tay; ảnh nằm ngang thì bấm <b>↻ Xoay</b>.</li>
 <li><b>✓ Dùng ảnh này</b> → <b>Lưu</b>. Muốn sửa lại: <b>✂️ Chỉnh lại</b>; bỏ ảnh: <b>Xoá ảnh</b>.</li></ol>''', shot("face", "Cắt ảnh khuôn mặt"))}
